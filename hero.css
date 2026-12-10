@@ -21,7 +21,9 @@ p, h1 { margin: 0; }
 .brand-mark { width: 21px; height: 18px; }
 .brand-wordmark { width: 80px; height: 15px; }
 .header nav, .header-actions { display: flex; align-items: center; gap: 24px; padding: 0 16px; font-size: 14px; }
-.header nav { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+.header nav { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; gap: 0; padding: 4px; }
+.header nav a { min-height: 32px; padding: 0 12px; color: #121212; }
+.header nav .nav-icon { display: block; flex: none; width: 14px; height: 14px; background-color: currentColor; -webkit-mask: var(--nav-icon) center / contain no-repeat; mask: var(--nav-icon) center / contain no-repeat; }
 .header nav a, .header-actions span { display: flex; align-items: center; gap: 5px; }
 .header nav img { width: 14px; height: 14px; }
 .header-actions span img { width: 16px; height: 16px; object-fit: contain; }
@@ -176,10 +178,13 @@ h1 { margin-top: 4px; font-size: clamp(32px, min(3.9vw, 6.3dvh), 76px); font-wei
 }
 @media (hover: hover) and (pointer: fine) {
   :is(.hero .actions a, .hero .header-actions a, .hero .workflow-cta a):hover, .hero[data-scene]:not([data-scene="0"]) .actions .primary:hover { background-color: var(--action-hover, var(--button-neutral-hover)); }
-  :is(.brand, .mobile-menu summary, .mobile-menu a, .header nav a, .skills-entry):hover { opacity: .78; }
+  :is(.mobile-menu summary, .skills-entry):hover { opacity: .78; }
+  :is(.header nav a, .mobile-menu a):hover { background-color: rgb(0 0 0 / .03); }
 }
 :is(.hero .actions a, .hero .header-actions a, .hero .workflow-cta a):active, .hero[data-scene]:not([data-scene="0"]) .actions .primary:active { background-color: var(--action-pressed, var(--button-neutral-pressed)); }
-:is(.brand, .mobile-menu summary, .mobile-menu a, .header nav a, .skills-entry, .industry-link):active { opacity: .6; }
+:is(.mobile-menu summary, .skills-entry, .industry-link):active { opacity: .6; }
+:is(.header nav a, .mobile-menu a):active, .header nav a[aria-current="page"] { color: var(--button-blue); background-color: rgb(0 0 0 / .03); transition: none; }
+.brand:hover, .brand:active { opacity: 1; }
 :is(.actions a, .header-actions a, .header nav a, .mobile-menu summary, .mobile-menu a, .brand, .workflow-cta a, .skills-entry, .industry-link):focus-visible {
   outline: 2px solid var(--button-focus);
   outline-offset: 3px;
