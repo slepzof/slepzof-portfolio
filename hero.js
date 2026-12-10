@@ -37,21 +37,12 @@ const overview = [
   ['160k+', 'привлечённых лидов для разных тематик'], ['5', 'лет создаю рекламные воронки и посевы'],
 ];
 const projectMetrics = scenes.slice(1, -1).map(scene => scene.slice(5));
-// Each pair records the image's left offset and rendered width in the
-// corresponding desktop and mobile PDF. The viewport clips the excess.
-const framing = [
-  [[-29.23, 1918.46], [-149.46, 1342.92]],
-  [[-.91, 1861.82], [-80.64, 1303.27]],
-  [[0, 1860], [-120, 1302]],
-  [[-29.23, 1918.46], [-116.46, 1342.92]],
-  [[-.91, 1861.82], [-73.64, 1303.27]],
-  [[-32.25, 1942.5], [-22.57, 1359.75]],
-  [[0, 1860], [-63, 1302]],
-  [[0, 1860], [-148, 1302]],
-  [[-1, 1863], [-.7, 1304.1]],
-  [[0, 1860], [-146, 1302]],
-  // The delivered CTA JPG already has the source offset baked in.
-  [[0, 1860], [-75, 1302]],
+// Desktop reference frames use the first 1440 × 540 pixels of each
+// exported panorama; mobile frames have their own horizontal offsets.
+const mobileFrames = [
+  [-149.46, 1342.92], [-80.64, 1303.27], [-120, 1302],
+  [-116.46, 1342.92], [-73.64, 1303.27], [-22.57, 1359.75],
+  [-63, 1302], [-148, 1302], [-.7, 1304.1], [-146, 1302], [-75, 1302],
 ];
 const metricLines = [
   ['лет опыта работы над', 'дизайном продуктов'], ['завершённых', 'проектов'],
@@ -69,7 +60,7 @@ const art = hero.querySelector('.art');
 function frameImage(image, index) {
   const isMobile = mobile.matches;
   const isFinal = index === scenes.length - 1;
-  const [offset, referenceWidth] = framing[index][Number(isMobile)];
+  const [offset, referenceWidth] = isMobile ? mobileFrames[index] : [0, 1860];
   const referenceFrame = isMobile ? 393 : 1440;
   const referenceHeight = isMobile ? 420 : 540;
   const widthRatio = art.clientWidth / referenceFrame;
@@ -77,8 +68,10 @@ function frameImage(image, index) {
     ? widthRatio
     : Math.max(widthRatio, art.clientHeight / referenceHeight);
   const width = referenceWidth * scale;
+  const hiddenHeight = isMobile || isFinal ? 0 : Math.max(0, 540 * scale - art.clientHeight);
   Object.assign(image.style, {
     left: offset * scale + 'px',
+    top: -hiddenHeight * .74 + 'px',
     width: width + 'px',
     height: width / 3.1 + 'px',
   });
