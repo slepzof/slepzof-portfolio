@@ -37,8 +37,9 @@ const overview = [
   ['160k+', 'привлечённых лидов для разных тематик'], ['5', 'лет создаю рекламные воронки и посевы'],
 ];
 const projectMetrics = scenes.slice(1, -1).map(scene => scene.slice(5));
-// Desktop reference frames use the first 1440 × 540 pixels of each
-// exported panorama; mobile frames have their own horizontal offsets.
+// The wide originals include artwork beyond the resting viewport.
+// These approximate distances align landmarks at each shared edge.
+const cityDistances = [1300, 1060, 1160, 1110, 1250, 1230, 1120, 900, 1080, 860];
 const mobileFrames = [
   [-149.46, 1342.92], [-80.64, 1303.27], [-120, 1302],
   [-116.46, 1342.92], [-73.64, 1303.27], [-22.57, 1359.75],
@@ -61,23 +62,21 @@ function frameImage(image, index) {
   const isMobile = mobile.matches;
   const isFinal = index === scenes.length - 1;
   const isCtaLayout = isFinal && hero.classList.contains('final');
-  let width = art.clientWidth;
+  const normalHeight = hero.classList.contains('final') ? hero.clientHeight * (isMobile ? .49 : .6) : art.clientHeight;
+  let scale = Math.max(art.clientWidth / 1440, normalHeight / 600);
   let left = 0;
   if (isMobile) {
     const [offset, referenceWidth] = mobileFrames[index];
-    const sourceHeight = referenceWidth * 540 / 1860;
-    const scale = Math.max(art.clientWidth / 393, (isCtaLayout ? hero.clientHeight * .49 : art.clientHeight) / sourceHeight);
-    width = referenceWidth * scale * 1440 / 1860;
-    left = offset * scale;
-  } else if (!isCtaLayout) {
-    width = Math.min(art.clientWidth, art.clientHeight * 1440 / 540);
-    left = (art.clientWidth - width) / 2;
+    const ratio = Math.max(art.clientWidth / 393, normalHeight / (referenceWidth * 600 / 1860));
+    scale = referenceWidth * ratio / 1860;
+    left = offset * ratio;
   }
+  const width = 1860 * scale;
   Object.assign(image.style, {
     left: left + 'px',
-    top: '0',
+    top: (isMobile || isCtaLayout || index === 0 ? 0 : -Math.max(0, 540 * scale - normalHeight) * .55) + 'px',
     width: width + 'px',
-    height: width * 540 / 1440 + 'px',
+    height: 600 * scale + 'px',
   });
   image.dataset.frame = index;
 }
@@ -161,7 +160,7 @@ function setContent() {
   setRibbon();
 }
 
-const picture = index => './art/' + scenes[index][0] + '-1440.webp';
+const picture = index => './art/' + scenes[index][0] + '-full.webp';
 const ctaDecor = [...hero.querySelectorAll('.cta-decor')];
 let ctaDecorReady;
 function prepareCtaDecor() {
@@ -190,24 +189,48 @@ async function step(direction) {
     frameImage(back, target);
     back.src = picture(target);
     await Promise.all([back.decode(), target === scenes.length - 1 ? prepareCtaDecor() : null]);
-    const duration = reduced.matches ? 0 : 660;
-    const motion = { duration, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'forwards' };
-    const enter = back.animate([
-      { opacity: 0, transform: 'translateX(' + direction * 9 + '%) scale(1.12)' },
-      { opacity: 1, transform: 'translateX(0) scale(1)' },
-    ], motion);
-    const exit = front.animate([{transform:'translateX(0) scale(1)'}, {transform:'translateX(' + direction * -6 + '%) scale(1.1)'}], motion);
-    const textOut = copy.animate([{opacity:1}, {opacity:0, transform:'translateX(' + direction * -15 + 'px)'}], {...motion, duration:duration * .35});
-    await textOut.finished;
+    const duration = reduced.matches ? 0 : 1050;
+    const motion = { duration, easing: 'cubic-bezier(.43,.05,.22,.98)', fill: 'forwards' };
+    const leftImage = direction > 0 ? front : back;
+    const rightImage = direction > 0 ? back : front;
+    const leftEdge = parseFloat(leftImage.style.left);
+    const rightEdge = parseFloat(rightImage.style.left);
+    const leftWidth = parseFloat(leftImage.style.width);
+    const seam = Math.min(112, art.clientWidth * .18);
+    const stride = cityDistances[Math.min(active, target)] * leftWidth / 1860;
+    const distance = leftEdge + Math.min(stride, leftWidth - seam) - rightEdge;
+    const offset = px => 'translateX(' + px + 'px)';
+    leftImage.style.zIndex = '0';
+    rightImage.style.zIndex = '1';
+    leftImage.style.opacity = '1';
+    rightImage.style.opacity = '1';
+    rightImage.style.maskImage = 'linear-gradient(to right, transparent, black ' + seam + 'px)';
+    rightImage.style.maskSize = 'calc(100% + ' + seam + 'px) 100%';
+    rightImage.style.maskRepeat = 'no-repeat';
+    const leftKeyframes = [{transform:offset(0)}, {transform:offset(-distance)}];
+    const rightKeyframes = [
+      {transform:offset(distance), maskPosition:'0px 0px'},
+      {transform:offset(0), maskPosition:-seam + 'px 0px'},
+    ];
+    if (direction < 0) {
+      leftKeyframes.reverse();
+      rightKeyframes.reverse();
+    }
+    const panLeft = leftImage.animate(leftKeyframes, motion);
+    const panRight = rightImage.animate(rightKeyframes, motion);
+    const textOut = copy.animate([{opacity:1}, {opacity:1, offset:.2}, {opacity:0}], {...motion, duration:duration * .6});
+    const layoutChanges = active === scenes.length - 1 || target === scenes.length - 1;
+    await (layoutChanges ? panRight.finished : textOut.finished);
     active = target;
     setContent();
     textOut.cancel();
-    copy.animate([{opacity:0, transform:'translateX(' + direction * 16 + 'px)'}, {opacity:1, transform:'translateX(0)'}], {duration:duration * .65, easing:motion.easing});
-    await enter.finished;
+    copy.animate([{opacity:0}, {opacity:1}], {duration:duration * .4, easing:'ease-out'});
+    await panRight.finished;
     back.style.opacity = '1';
     front.style.opacity = '0';
-    enter.cancel();
-    exit.cancel();
+    panLeft.cancel();
+    panRight.cancel();
+    rightImage.style.maskImage = 'none';
     [front, back] = [back, front];
     warmNext();
   } catch (error) {
