@@ -216,7 +216,7 @@ async function step(direction) {
     const leftEdge = parseFloat(leftImage.style.left);
     const rightEdge = parseFloat(rightImage.style.left);
     const leftWidth = parseFloat(leftImage.style.width);
-    const seam = Math.min(112, art.clientWidth * .18);
+    const seam = Math.min(230, art.clientWidth * .32);
     const stride = cityDistances[Math.min(active, target)] * leftWidth / 1860;
     const distance = leftEdge + Math.min(stride, leftWidth - seam) - rightEdge;
     const offset = px => 'translateX(' + px + 'px)';
@@ -224,7 +224,7 @@ async function step(direction) {
     rightImage.style.zIndex = '1';
     leftImage.style.opacity = '1';
     rightImage.style.opacity = '1';
-    rightImage.style.maskImage = 'linear-gradient(to right, transparent, black ' + seam + 'px)';
+    rightImage.style.maskImage = 'linear-gradient(to right, transparent, rgba(0,0,0,.15) ' + seam * .25 + 'px, rgba(0,0,0,.85) ' + seam * .75 + 'px, black ' + seam + 'px)';
     rightImage.style.maskSize = 'calc(100% + ' + seam + 'px) 100%';
     rightImage.style.maskRepeat = 'no-repeat';
     const leftKeyframes = [{transform:offset(0)}, {transform:offset(-distance)}];
@@ -240,8 +240,8 @@ async function step(direction) {
     const panRight = rightImage.animate(rightKeyframes, motion);
     const turnBlur = duration ? art.animate([
       {filter:'blur(0px)'},
-      {filter:'blur(4px)', offset:.42},
-      {filter:'blur(3px)', offset:.62},
+      {filter:'blur(6px)', offset:.4},
+      {filter:'blur(5px)', offset:.64},
       {filter:'blur(0px)'},
     ], {duration, easing:'ease-in-out'}) : null;
     const textOut = copy.animate([{opacity:1}, {opacity:1, offset:.2}, {opacity:0}], {...motion, duration:duration * .6});

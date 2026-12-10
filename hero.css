@@ -5,9 +5,10 @@ a { color: inherit; text-decoration: none; }
 p, h1 { margin: 0; }
 .hero {
   --gutter: clamp(24px, 4.45vw, 100px);
-  --ribbon: clamp(55px, 8.9dvh, 90px);
+  --ribbon: 8.8889dvh;
+  --image-row: 60dvh;
   position: fixed; inset: 0; height: 100dvh; overflow: hidden;
-  display: grid; grid-template-rows: minmax(0, 1fr) auto var(--ribbon);
+  display: grid; grid-template-rows: var(--image-row) minmax(0, 1fr) var(--ribbon);
   touch-action: none;
 }
 .art { position: relative; overflow: hidden; background: white; animation: art-in 680ms ease-out both; }
@@ -27,7 +28,7 @@ p, h1 { margin: 0; }
 .copy {
   z-index: 1; background: white; display: grid; grid-template-columns: 1.4fr 1fr;
   gap: clamp(24px, 4vw, 64px); align-items: center;
-  padding: clamp(22px, 7.2dvh, 84px) var(--gutter);
+  padding: 12px var(--gutter);
   animation: copy-in 620ms 130ms ease-out both;
 }
 .eyebrow, .description { font-size: clamp(16px, 1.4vw, 24px); }
@@ -88,7 +89,7 @@ h1 { margin-top: 4px; font-size: clamp(32px, min(3.9vw, 6.3dvh), 76px); font-wei
 @keyframes ribbon-in { from { opacity: 0; translate: 32px 0; } }
 
 @media (max-width: 760px) {
-  .hero { --gutter: 16px; --ribbon: clamp(54px, 7.3dvh, 68px); }
+  .hero { --gutter: 16px; --image-row: 49.2958dvh; --ribbon: clamp(48px, 7.277dvh, 68px); }
   .header { top: max(20px, env(safe-area-inset-top)); }
   .header nav, .header-actions, .brand span { display: none; }
   .mobile-menu { display: block; text-align: center; min-width: 52px; }
@@ -99,7 +100,7 @@ h1 { margin-top: 4px; font-size: clamp(32px, min(3.9vw, 6.3dvh), 76px); font-wei
   .hero.final .description { font-size: 16px; margin-top: 18px; }
   .cta-decor-left { display: none; }
   .cta-decor-right { width: min(100vw, 49dvh); }
-  .copy { display: flex; flex-direction: column; justify-content: start; text-align: center; gap: clamp(8px, 1.9dvh, 16px); padding: clamp(13px, 4.7dvh, 40px) 16px clamp(16px, 8.7dvh, 74px); }
+  .copy { display: flex; flex-direction: column; justify-content: center; text-align: center; gap: clamp(8px, 1.9dvh, 16px); padding: 12px 16px; }
   .eyebrow, .description { font-size: clamp(13px, min(4.1vw, 2.13dvh), 17px); }
   h1 { font-size: clamp(23px, min(8.1vw, 4.3dvh), 36px); }
   .actions { justify-content: center; }
@@ -114,11 +115,6 @@ h1 { margin-top: 4px; font-size: clamp(32px, min(3.9vw, 6.3dvh), 76px); font-wei
   .hero:not(.final) .eyebrow, .hero:not(.final) .description { font-size: clamp(14px, 2.3dvh, 20px); }
   .hero:not(.final) .actions { margin-top: clamp(10px, 2.35dvh, 19px); }
   .hero:not(.final) .actions a { min-height: 38px; font-size: 14px; padding-inline: 18px; }
-}
-@media (min-width: 761px) and (min-height: 821px) {
-  .hero:not(.final) .copy {
-    padding-block: clamp(18px, calc((100dvh - 37.5vw - var(--ribbon) - 153px) / 2), 7.2dvh);
-  }
 }
 @media (max-width: 760px) and (max-height: 760px) {
   .hero:not(.final) .copy { padding-block: clamp(12px, 3.5dvh, 27px); }
