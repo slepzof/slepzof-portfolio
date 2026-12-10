@@ -52,11 +52,11 @@ const skillsDeck = (() => {
       return;
     }
     nextInputAt = performance.now() + 620;
-    if (position === skills.length - 1) {
-      if (direction > 0) section.dispatchEvent(new CustomEvent('beyond:advance', {bubbles:true}));
+    if (position === skills.length - 1 && direction > 0) {
+      section.dispatchEvent(new CustomEvent('beyond:advance', {bubbles:true}));
       return;
     }
-    position += 1;
+    position += Math.sign(direction);
     render();
   }
 
