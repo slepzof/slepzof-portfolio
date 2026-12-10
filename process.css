@@ -123,7 +123,8 @@
   background: var(--green);
   color: #fff;
 }
-.workflow-cta img[class] { position: absolute; z-index: -1; pointer-events: none; }
+.workflow-cta-decoration { position: absolute; inset: -130px 0 0; z-index: -1; overflow: clip; pointer-events: none; }
+.workflow-cta-decoration img { position: absolute; }
 .workflow-cta-left { width: min(31vw, 460px); left: -3vw; bottom: -3vw; }
 .workflow-cta-right { width: min(38vw, 565px); right: -2vw; bottom: -3vw; }
 .workflow-cta-copy { width: min(100%, 735px); }
@@ -147,9 +148,9 @@
   .workflow-detail h3 { margin: 5px 0 8px; }
   .workflow-detail ul { margin-top: 12px; }
   .workflow-art { width: min(100%, 37dvh); justify-self: center; }
-  .workflow-cta { min-height: min(148vw, max(510px, calc(100dvh - 76px)), 720px); padding: 110px 24px 130px; }
-  .workflow-cta-left { width: min(74vw, 385px); left: max(-36vw, -190px); top: max(-21vw, -105px); bottom: auto; }
-  .workflow-cta-right { width: min(69vw, 340px); right: max(-25vw, -124px); bottom: max(-8vw, -40px); }
+  .workflow-cta { min-height: min(148vw, max(510px, calc(100dvh - 98px)), 720px); padding: 110px 24px 130px; }
+  .workflow-cta-left { width: min(74vw, 385px); left: max(-41vw, -205px); top: calc(130px + max(-21vw, -105px)); bottom: auto; }
+  .workflow-cta-right { width: min(69vw, 340px); right: max(-27vw, -135px); bottom: max(-12vw, -60px); }
   .workflow-desktop-break { display: none; }
   .workflow-mobile-break { display: initial; }
   .workflow-cta h2 { font-size: clamp(25px, 10.1vw, 49px); line-height: 1.12; }
