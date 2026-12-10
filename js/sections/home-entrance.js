@@ -2,6 +2,8 @@
    Wait for the actual decoded hero fallback, not the Lottie JSON/CDN.
    Minimum dwell preserves the approved S fill; hard cap avoids trapped visitors. */
 (()=>{
+ const heroStyles=document.createElement("link");heroStyles.rel="stylesheet";heroStyles.href="/css/hero-new.css?v=1";document.head.appendChild(heroStyles);
+ const heroScript=document.createElement("script");heroScript.src="/js/hero-new.js?v=1";heroScript.defer=true;document.head.appendChild(heroScript);
  "use strict";
  const html=document.documentElement;
  if(!html.classList.contains("sx-home-loading"))return;
