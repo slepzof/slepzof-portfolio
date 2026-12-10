@@ -124,6 +124,72 @@ h1 { margin-top: 4px; font-size: clamp(32px, min(3.9vw, 6.3dvh), 76px); font-wei
   .hero:not(.final) .actions { margin-top: clamp(8px, 2.3dvh, 18px); }
   .hero:not(.final) .actions a { min-height: 34px; font-size: 13px; }
 }
+/* Shared action states: preserve the approved default palette and section geometry. */
+:root {
+  --button-radius: 999px;
+  --button-ease: 160ms ease;
+  --button-blue: #008aff;
+  --button-blue-hover: #007be4;
+  --button-blue-pressed: #006dcc;
+  --button-neutral: #f5f5f5;
+  --button-neutral-hover: #eaeaea;
+  --button-neutral-pressed: #dedede;
+  --button-dark: #121212;
+  --button-dark-hover: #333;
+  --button-dark-pressed: #000;
+  --button-focus: #008aff;
+}
+:is(.actions a, .header-actions a, .header nav a, .mobile-menu summary, .mobile-menu a, .brand, .workflow-cta a, .skills-entry, .industry-link) {
+  cursor: pointer;
+  transition: background-color var(--button-ease), color var(--button-ease), opacity var(--button-ease), box-shadow var(--button-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.actions a, .header-actions a, .workflow-cta a, .mobile-menu summary, .mobile-menu a, .header nav a { border-radius: var(--button-radius); }
+.actions .primary, .actions .secondary:not([download]) {
+  --action-bg: var(--button-neutral);
+  --action-hover: var(--button-neutral-hover);
+  --action-pressed: var(--button-neutral-pressed);
+  background-color: var(--action-bg);
+}
+.hero[data-scene]:not([data-scene="0"]) .actions .primary {
+  --action-bg: var(--button-blue);
+  --action-hover: var(--button-blue-hover);
+  --action-pressed: var(--button-blue-pressed);
+  background-color: var(--action-bg);
+  color: #fff;
+}
+.header-actions a {
+  --action-bg: var(--button-dark);
+  --action-hover: var(--button-dark-hover);
+  --action-pressed: var(--button-dark-pressed);
+  background-color: var(--action-bg);
+}
+.workflow-cta a {
+  --action-bg: #fff;
+  --action-hover: #f0f7ff;
+  --action-pressed: #e1efff;
+}
+.actions .secondary[download] {
+  --action-hover: #edf6ff;
+  --action-pressed: #ddecff;
+  background-color: transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.hero .actions a, .hero .header-actions a, .hero .workflow-cta a):hover, .hero[data-scene]:not([data-scene="0"]) .actions .primary:hover { background-color: var(--action-hover, var(--button-neutral-hover)); }
+  :is(.brand, .mobile-menu summary, .mobile-menu a, .header nav a, .skills-entry):hover { opacity: .78; }
+}
+:is(.hero .actions a, .hero .header-actions a, .hero .workflow-cta a):active, .hero[data-scene]:not([data-scene="0"]) .actions .primary:active { background-color: var(--action-pressed, var(--button-neutral-pressed)); }
+:is(.brand, .mobile-menu summary, .mobile-menu a, .header nav a, .skills-entry, .industry-link):active { opacity: .6; }
+:is(.actions a, .header-actions a, .header nav a, .mobile-menu summary, .mobile-menu a, .brand, .workflow-cta a, .skills-entry, .industry-link):focus-visible {
+  outline: 2px solid var(--button-focus);
+  outline-offset: 3px;
+}
+:is(.actions a, .header-actions a, .header nav a, .mobile-menu summary, .mobile-menu a, .brand, .workflow-cta a, .skills-entry, .industry-link):is(:disabled, [aria-disabled="true"]) {
+  opacity: .4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
