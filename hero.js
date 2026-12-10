@@ -45,6 +45,13 @@ const mobileFrames = [
   [-116.46, 1342.92], [-73.64, 1303.27], [-22.57, 1359.75],
   [-63, 1302], [-148, 1302], [-.7, 1304.1], [-146, 1302], [-75, 1302],
 ];
+// Protected objects in source pixels: left, top, right, bottom.
+const focalBounds = [
+  [112, 22, 385, 520], [350, 248, 611, 516], [494, 120, 675, 431],
+  [270, 69, 543, 513], [267, 96, 508, 498], [192, 242, 555, 527],
+  [141, 132, 568, 515], [302, 70, 663, 524], [354, 53, 668, 538],
+  [249, 86, 788, 535],
+];
 const metricLines = [
   ['лет опыта работы над', 'дизайном продуктов'], ['завершённых', 'проектов'],
   ['обученных с нуля', 'специалиста'], ['сотрудника было', 'в прямом подчинении'],
@@ -60,8 +67,6 @@ const art = hero.querySelector('.art');
 
 function frameImage(image, index) {
   const isMobile = mobile.matches;
-  const isFinal = index === scenes.length - 1;
-  const isCtaLayout = isFinal && hero.classList.contains('final');
   const normalHeight = hero.classList.contains('final') ? hero.clientHeight * (isMobile ? .49 : .6) : art.clientHeight;
   let scale = Math.max(art.clientWidth / 1440, normalHeight / 600);
   let left = 0;
@@ -71,12 +76,27 @@ function frameImage(image, index) {
     scale = referenceWidth * ratio / 1860;
     left = offset * ratio;
   }
+  const subject = focalBounds[index];
+  let verticalScale = scale;
+  let top = 0;
+  if (subject) {
+    const [x0, y0, x1, y1] = subject;
+    if (isMobile) {
+      scale = Math.min(scale, (art.clientWidth - 12) / (x1 - x0));
+      left = Math.max(art.clientWidth - 1860 * scale, 6 - x0 * scale,
+        Math.min(left, 0, art.clientWidth - 6 - x1 * scale));
+    }
+    verticalScale = Math.max(normalHeight / 600, Math.min(scale, normalHeight / (y1 - y0 + 18)));
+    const lower = Math.max(normalHeight - 600 * verticalScale, 8 - y0 * verticalScale);
+    const upper = Math.min(0, normalHeight - 8 - y1 * verticalScale);
+    top = Math.min(0, Math.max(lower, upper));
+  }
   const width = 1860 * scale;
   Object.assign(image.style, {
     left: left + 'px',
-    top: (isMobile || isCtaLayout || index === 0 ? 0 : -Math.max(0, 540 * scale - normalHeight) * .55) + 'px',
+    top: top + 'px',
     width: width + 'px',
-    height: 600 * scale + 'px',
+    height: 600 * verticalScale + 'px',
   });
   image.dataset.frame = index;
 }
@@ -218,6 +238,12 @@ async function step(direction) {
     }
     const panLeft = leftImage.animate(leftKeyframes, motion);
     const panRight = rightImage.animate(rightKeyframes, motion);
+    const turnBlur = duration ? art.animate([
+      {filter:'blur(0px)'},
+      {filter:'blur(4px)', offset:.42},
+      {filter:'blur(3px)', offset:.62},
+      {filter:'blur(0px)'},
+    ], {duration, easing:'ease-in-out'}) : null;
     const textOut = copy.animate([{opacity:1}, {opacity:1, offset:.2}, {opacity:0}], {...motion, duration:duration * .6});
     const layoutChanges = active === scenes.length - 1 || target === scenes.length - 1;
     await (layoutChanges ? panRight.finished : textOut.finished);
@@ -230,6 +256,7 @@ async function step(direction) {
     front.style.opacity = '0';
     panLeft.cancel();
     panRight.cancel();
+    turnBlur?.cancel();
     rightImage.style.maskImage = 'none';
     [front, back] = [back, front];
     warmNext();
