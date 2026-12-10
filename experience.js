@@ -348,6 +348,10 @@ const experienceDeck = (() => {
     art.decoding = 'async';
     art.addEventListener('error', () => art.classList.add('is-missing'));
     art.src = './art/experience/Cases-Card' + (image ? '-' + image : '') + '.webp';
+    const blurArt = art.cloneNode();
+    blurArt.classList.add('experience-card-art-blur');
+    blurArt.setAttribute('aria-hidden', 'true');
+    blurArt.addEventListener('error', () => blurArt.classList.add('is-missing'));
     const copy = document.createElement('div');
     copy.className = 'experience-card-copy';
     const caption = document.createElement('p');
@@ -389,15 +393,22 @@ const experienceDeck = (() => {
       if (asset.sub || subtitle) { const sub = document.createElement('small'); sub.textContent = asset.sub || subtitle; name.append(sub); }
       footer.append(name);
     }
-    if (link) {
-      const a = document.createElement('a');
+    if (company) {
+      // The reference shows a subdued arrow for companies without a published case.
+      const a = document.createElement(link ? 'a' : 'span');
       a.className = 'experience-card-link';
-      a.href = './cases/' + link + '/';
-      a.setAttribute('aria-label', 'Открыть кейс: ' + company);
+      if (link) {
+        a.href = './cases/' + link + '/';
+        a.setAttribute('aria-label', 'Открыть кейс: ' + company);
+      } else {
+        a.setAttribute('role', 'link');
+        a.setAttribute('aria-disabled', 'true');
+        a.setAttribute('aria-label', 'Кейс пока недоступен: ' + company);
+      }
       a.innerHTML = '<img src="./art/experience/arrow.svg" alt="">';
       footer.append(a);
     }
-    card.append(art, copy, footer);
+    card.append(art, blurArt, copy, footer);
     currentGroup.append(card);
   }
   let opened = false;
