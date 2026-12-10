@@ -190,6 +190,138 @@ const experienceDeck = (() => {
     4
   ]
 ];
+  const cardAssets = {
+  "0": {
+    "icons": [
+      4395
+    ],
+    "sub": "Грантовый проект"
+  },
+  "1": {
+    "icons": [
+      4401
+    ],
+    "sub": "3,5M MAU"
+  },
+  "2": {
+    "icons": [
+      4402
+    ],
+    "sub": "6 проектов"
+  },
+  "3": {
+    "icons": [
+      4405
+    ],
+    "sub": "87 сложных сценариев"
+  },
+  "4": {
+    "icons": [
+      4349,
+      4410,
+      4411,
+      4350
+    ],
+    "more": 5
+  },
+  "5": {
+    "icons": [
+      4403
+    ],
+    "sub": "17 проектов"
+  },
+  "6": {
+    "icons": [
+      4406
+    ],
+    "sub": "4,8 рейтинг приложения"
+  },
+  "7": {
+    "icons": [
+      4412
+    ],
+    "sub": "С 2 до 9 заказов в год"
+  },
+  "8": {
+    "icons": [
+      4404
+    ],
+    "sub": "1,6 млн подписчиков"
+  },
+  "9": {
+    "icons": [
+      4407,
+      4408,
+      4346,
+      4409
+    ],
+    "more": 11
+  },
+  "10": {
+    "icons": [
+      4343,
+      4344,
+      4345
+    ]
+  },
+  "11": {
+    "icons": [
+      4400
+    ],
+    "sub": "MVP для инвестора"
+  },
+  "12": {
+    "icons": [
+      4396,
+      4397,
+      4398,
+      4399,
+      4347
+    ]
+  },
+  "13": {
+    "icons": [
+      4390
+    ],
+    "sub": "6 маркетинговых воронок"
+  },
+  "14": {
+    "icons": [
+      4389
+    ],
+    "sub": "4,7 отзывы на Trustpilot"
+  },
+  "15": {
+    "icons": [
+      4385,
+      4386,
+      4387,
+      4388
+    ],
+    "more": 3
+  },
+  "16": {
+    "icons": [
+      4384
+    ]
+  },
+  "17": {
+    "icons": [
+      4391,
+      4392,
+      4393,
+      4394
+    ],
+    "more": 22
+  }
+};
+  const word = section.querySelector('.experience-word');
+  const wordArt = new Image();
+  wordArt.alt = '';
+  wordArt.width = 263;
+  wordArt.height = 64;
+  wordArt.addEventListener('load', () => { word.replaceChildren(wordArt); });
+  wordArt.src = './art/experience/teams.svg';
   const groups = [];
   let previous;
   let currentGroup;
@@ -229,17 +361,32 @@ const experienceDeck = (() => {
     const logos = document.createElement('div');
     logos.className = 'experience-logos';
     logos.setAttribute('aria-hidden', 'true');
-    for (let i=0; i<(slots || 1); i++) {
+    const asset = cardAssets[image];
+    for (const id of asset.icons) {
       const slot = document.createElement('span');
       slot.className = 'experience-logo-slot';
+      const logo = document.createElement('img');
+      logo.alt = '';
+      logo.loading = 'lazy';
+      logo.decoding = 'async';
+      logo.addEventListener('error', () => logo.remove());
+      logo.src = './art/experience/icons/' + id + '.webp';
+      slot.append(logo);
       logos.append(slot);
     }
+    if (asset.more) {
+      const more = document.createElement('span');
+      more.className = 'experience-logo-slot experience-more';
+      more.textContent = '+' + asset.more;
+      logos.append(more);
+    }
+    if (!company) footer.classList.add('experience-footer-multiple');
     footer.append(logos);
     if (company) {
       const name = document.createElement('div');
       name.className = 'experience-company';
       name.textContent = company;
-      if (subtitle) { const sub = document.createElement('small'); sub.textContent = subtitle; name.append(sub); }
+      if (asset.sub || subtitle) { const sub = document.createElement('small'); sub.textContent = asset.sub || subtitle; name.append(sub); }
       footer.append(name);
     }
     if (link) {

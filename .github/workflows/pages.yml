@@ -19,6 +19,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: mkdir public && cp -R index.html hero.css hero.js beyond.css beyond.js process.css process.js industries.css industries.js industry-data.js experience.js experience.css resume.pdf art cases contact projects blog public/
+      - name: Install experience assets
+        run: python3 .github/scripts/install-experience-assets.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public

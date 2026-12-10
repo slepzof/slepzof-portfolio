@@ -11,7 +11,8 @@
 .experience-heading { margin: 0 var(--gutter); display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
 .experience-heading p { font-size: 20px; margin-bottom: 6px; }
 .experience-heading h2 { font-size: clamp(32px, 3.9vw, 56px); font-weight: 550; line-height: 1.12; letter-spacing: -.035em; margin: 0; }
-.experience-word { color: #21c74a; } /* Replace with supplied SVG in the next asset pass. */
+.experience-word { color: #21c74a; white-space: nowrap; }
+.experience-word img { display: inline-block; width: 4.7em; height: auto; vertical-align: -.22em; }
 .experience-all { color: #008aff; white-space: nowrap; font-size: 16px; padding: 10px 0; }
 .experience-all:hover { text-decoration: underline; }
 .experience-viewport { margin-top: auto; margin-bottom: auto; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior: contain; }
@@ -53,3 +54,14 @@
   .experience-track { padding-block: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .experience * { transition: none; } }
+
+/* Original footer artwork and grouped project counters. */
+.experience-logo-slot { overflow: hidden; display: grid; place-items: center; }
+.experience-logo-slot img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.experience-more { background: rgb(255 255 255 / .22); color: rgb(255 255 255 / .75); font-size: clamp(12px, calc(var(--card-width) * .045), 18px); font-weight: 500; }
+.experience-footer-multiple .experience-logos { width: 100%; justify-content: space-between; gap: 6px; }
+.experience-footer-multiple .experience-logo-slot { width: min(56px, calc((var(--card-width) - 48px - 24px) / 5)); }
+.experience-card-copy { background: linear-gradient(0deg, rgb(0 0 0 / .14), transparent); }
+@media (max-width: 760px) {
+  .experience-footer-multiple .experience-logo-slot { width: min(56px, calc((var(--card-width) - 32px - 24px) / 5)); }
+}
