@@ -147,6 +147,7 @@ function setContent() {
   const [, , label, heading, body] = scenes[active];
   const isFirst = active === 0;
   const isFinal = active === scenes.length - 1;
+  skillsDeck.setAvailable(isFinal);
   hero.dataset.scene = active;
   hero.classList.toggle('final', isFinal);
   eyebrow.replaceChildren();
@@ -193,7 +194,15 @@ function warmNext() {
 }
 
 async function step(direction) {
+  if (skillsDeck.isOpen()) {
+    skillsDeck.step(direction);
+    return;
+  }
   const target = active + direction;
+  if (!switching && performance.now() >= readyAt && target === scenes.length) {
+    skillsDeck.open();
+    return;
+  }
   if (switching || performance.now() < readyAt || !scenes[target]) return;
   switching = true;
   try {
@@ -296,6 +305,10 @@ hero.addEventListener('touchend', event => {
   if (Math.abs(delta) > 48) step(Math.sign(delta));
 });
 document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && skillsDeck.isOpen()) {
+    skillsDeck.close();
+    return;
+  }
   const directions = {ArrowDown:1, ArrowRight:1, PageDown:1, ArrowUp:-1, ArrowLeft:-1, PageUp:-1};
   if (!(event.key in directions) || event.altKey || event.metaKey || event.ctrlKey) return;
   event.preventDefault();

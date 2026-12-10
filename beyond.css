@@ -1,0 +1,56 @@
+.hero [hidden] { display: none; }
+.hero.skills-open > :is(.art, .copy, .ribbon, .progress, .cta-decor, .skills-entry) { visibility: hidden; }
+.skills-entry, .beyond-back { border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.skills-entry { position: absolute; z-index: 3; bottom: clamp(24px, 6dvh, 60px); left: 50%; transform: translateX(-50%); text-transform: uppercase; font-size: 13px; }
+.skills-entry span { display: block; font-size: 22px; }
+.beyond {
+  position: absolute; inset: 0; z-index: 2; background: white; overflow: hidden;
+  --card-width: min(412px, 46dvh, 32vw);
+  --radius: calc(var(--card-width) * 1.36);
+  --perspective: 1050px;
+}
+.beyond-heading {
+  position: absolute; top: clamp(76px, 12.5dvh, 116px); inset-inline: 16px;
+  text-align: center; z-index: 1;
+}
+.beyond-heading p { font-size: clamp(16px, 1.4vw, 21px); margin-bottom: 4px; }
+.beyond-heading h2 {
+  margin: 0; font-size: clamp(28px, min(3.9vw, 6.2dvh), 56px);
+  font-weight: 550; line-height: 1.13; letter-spacing: -.035em;
+}
+.beyond-heading img { width: 4.25em; height: auto; vertical-align: -.48em; margin-block: -.35em -.08em; }
+.beyond-stage {
+  position: absolute; top: 34%; bottom: 6%; inset-inline: 0;
+  perspective: var(--perspective); perspective-origin: center; touch-action: none;
+}
+.beyond-ring {
+  position: absolute; inset: 0; transform-style: preserve-3d;
+  transform: translateZ(calc(-1 * var(--radius))) rotateY(var(--turn, 0deg));
+  transition: transform 620ms cubic-bezier(.22,.72,.24,1);
+}
+.beyond-card {
+  position: absolute; inset: 50% auto auto 50%; width: var(--card-width); aspect-ratio: 824 / 1076;
+  margin: 0; transform: translate(-50%, -50%) rotateY(var(--angle)) translateZ(var(--radius));
+  backface-visibility: hidden; container-type: inline-size;
+  border: clamp(3px,.3vw,4px) solid #fff; border-radius: clamp(24px,3vw,44px);
+  background: white; box-shadow: 0 7px 25px #0002; overflow: hidden; cursor: pointer;
+}
+.beyond-card > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.beyond-number { position: absolute; top: 4.2%; left: 5%; color: white; font-size: 5cqw; font-weight: 650; }
+.beyond-copy { position: absolute; inset: 55.8% 5% auto; }
+.beyond-copy h3 { margin: 0; font-size: 7.7cqw; font-weight: 550; letter-spacing: -.028em; }
+.beyond-copy p { margin-top: 1.4%; color: #585858; font-size: 4.46cqw; line-height: 1.27; }
+.beyond-copy ul { padding: 0; margin: 3.8% 0 0; list-style: none; display: grid; gap: 1.15cqw; }
+.beyond-copy li { display: flex; align-items: start; gap: 1.6cqw; font-size: 3.97cqw; }
+.beyond-copy li img { width: 4.4cqw; height: 4.4cqw; flex: none; }
+.beyond-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.beyond-back { position: absolute; z-index: 2; left: 50%; bottom: 1.45dvh; transform: translateX(-50%); font-size: 12px; }
+.beyond :focus-visible, .skills-entry:focus-visible { outline: 2px solid #21c74a; outline-offset: 3px; }
+.hero.skills-open .glass { border: 1px solid #0001; background: #f7f7f7; }
+@media (max-width: 760px) {
+  .beyond { --card-width: min(91vw, 46dvh); --radius: calc(var(--card-width) * 1.24); --perspective: 760px; }
+  .beyond-heading { top: clamp(73px, 11.6dvh, 102px); }
+  .beyond-heading h2 { font-size: clamp(24px, min(8.15vw, 4.6dvh), 38px); }
+  .beyond-stage { top: 30%; bottom: 10%; }
+}
+@media (prefers-reduced-motion: reduce) { .beyond-ring { transition: none; } }

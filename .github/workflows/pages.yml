@@ -18,7 +18,7 @@ jobs:
       url: ${{ steps.publish.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir public && cp -R index.html hero.css hero.js resume.pdf art cases contact projects public/
+      - run: mkdir public && cp -R index.html hero.css hero.js beyond.css beyond.js resume.pdf art cases contact projects public/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
