@@ -117,20 +117,21 @@
   isolation: isolate;
   display: grid;
   place-items: center;
-  min-height: clamp(410px, 55dvh, 570px);
+  min-height: clamp(420px, 34.45vw, 560px);
   padding: 62px 24px;
   text-align: center;
   background: var(--green);
   color: #fff;
 }
 .workflow-cta img[class] { position: absolute; z-index: -1; pointer-events: none; }
-.workflow-cta-left { width: min(30vw, 438px); left: -3vw; bottom: 0; }
-.workflow-cta-right { width: min(37vw, 535px); right: -3vw; bottom: 0; }
+.workflow-cta-left { width: min(31vw, 460px); left: -3vw; bottom: -3vw; }
+.workflow-cta-right { width: min(38vw, 565px); right: -2vw; bottom: -3vw; }
 .workflow-cta-copy { width: min(100%, 735px); }
-.workflow-cta h2 { font-size: clamp(34px, 4.5vw, 64px); font-weight: 550; line-height: 1.04; letter-spacing: -.035em; margin: 0; }
+.workflow-mobile-break { display: none; }
+.workflow-cta h2 { font-size: clamp(34px, 4.45vw, 64px); font-weight: 500; line-height: 1.2; letter-spacing: -.03em; margin: 0; }
 .workflow-cta h2 img { width: 5.15em; height: auto; vertical-align: -.48em; margin-block: -.2em -.16em; }
-.workflow-cta p { max-width: 660px; margin: 26px auto 0; font-size: clamp(17px, 1.65vw, 24px); }
-.workflow-cta a { display: inline-flex; margin-top: 40px; padding: 16px 30px; border-radius: 100px; background: #fff; color: #006bd4; font-weight: 550; font-size: 19px; }
+.workflow-cta p { max-width: 610px; margin: 25px auto 0; font-size: clamp(17px, 1.65vw, 24px); }
+.workflow-cta a { display: inline-flex; margin-top: 54px; padding: 17px 32px; border-radius: 100px; background: #fff; color: #0088ff; font-weight: 500; font-size: clamp(16px, 1.65vw, 24px); }
 @keyframes workflow-heading-in { from { opacity: 0; translate: 0 16px; } }
 
 @media (min-width: 701px) and (max-width: 1100px) {
@@ -146,13 +147,15 @@
   .workflow-detail h3 { margin: 5px 0 8px; }
   .workflow-detail ul { margin-top: 12px; }
   .workflow-art { width: min(100%, 37dvh); justify-self: center; }
-  .workflow-cta { min-height: clamp(530px, 70dvh, 660px); padding: 106px 26px 130px; }
-  .workflow-cta-left { width: 51vw; max-width: 245px; left: -11vw; top: max(-100px, -22vw); }
-  .workflow-cta-right { width: 58vw; max-width: 276px; right: -9vw; }
+  .workflow-cta { min-height: min(148vw, max(510px, calc(100dvh - 76px)), 720px); padding: 110px 24px 130px; }
+  .workflow-cta-left { width: min(74vw, 385px); left: max(-36vw, -190px); top: max(-21vw, -105px); bottom: auto; }
+  .workflow-cta-right { width: min(69vw, 340px); right: max(-25vw, -124px); bottom: max(-8vw, -40px); }
   .workflow-desktop-break { display: none; }
-  .workflow-cta h2 { font-size: clamp(30px, 9.5vw, 45px); }
-  .workflow-cta p { margin-top: 16px; }
-  .workflow-cta a { margin-top: 20px; padding: 13px 20px; font-size: 16px; }
+  .workflow-mobile-break { display: initial; }
+  .workflow-cta h2 { font-size: clamp(25px, 10.1vw, 49px); line-height: 1.12; }
+  .workflow-cta h2 img { width: 5.85em; }
+  .workflow-cta p { max-width: 85vw; margin-top: 14px; font-size: clamp(15px, 4vw, 20px); line-height: 1.25; }
+  .workflow-cta a { margin-top: 25px; padding: 13px 20px; font-size: clamp(15px, 3.65vw, 18px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .workflow *, .workflow-steps::after, .workflow-label::before { animation: none; transition: none; }
