@@ -37,9 +37,13 @@ const overview = [
   ['160k+', 'привлечённых лидов для разных тематик'], ['5', 'лет создаю рекламные воронки и посевы'],
 ];
 const projectMetrics = scenes.slice(1, -1).map(scene => scene.slice(5));
-// The wide originals include artwork beyond the resting viewport.
-// These approximate distances align landmarks at each shared edge.
-const cityDistances = [1300, 1075, 1160, 1110, 1250, 1230, 1120, 900, 1080, 860];
+// Shared landmark offset, feather width in source pixels, and peak blur.
+const citySeams = [
+  [1308, 152, 6], [1068, 114, 4], [1216, 164, 7],
+  [1080, 116, 4], [1240, 190, 9], [1108, 146, 6],
+  [1076, 135, 5], [1060, 138, 5], [760, 174, 8], [864, 110, 3],
+];
+const desktopFrames = scenes.map(() => [0, 1440]);
 const mobileFrames = [
   [-149.46, 1342.92], [-80.64, 1303.27], [-120, 1302],
   [-116.46, 1342.92], [-73.64, 1303.27], [-22.57, 1359.75],
@@ -68,11 +72,9 @@ const art = hero.querySelector('.art');
 function frameImage(image, index) {
   const isMobile = mobile.matches;
   const normalHeight = hero.classList.contains('final') ? hero.clientHeight * (isMobile ? .49 : .6) : art.clientHeight;
-  const scale = isMobile
-    ? Math.max(art.clientWidth / 1860, normalHeight / 600)
-    : Math.max(art.clientWidth / 1860, normalHeight / 600,
-        Math.min(art.clientWidth / 1440, normalHeight / 540));
-  let left = 0;
+  const [desktopOrigin, desktopWidth] = desktopFrames[index];
+  const scale = Math.max(art.clientWidth / (isMobile ? 1860 : desktopWidth), normalHeight / 600);
+  let left = -desktopOrigin * scale;
   if (isMobile) {
     const [offset, referenceWidth] = mobileFrames[index];
     left = offset * scale * 1860 / referenceWidth;
@@ -202,14 +204,15 @@ async function step(direction) {
     back.src = picture(target);
     await Promise.all([back.decode(), target === scenes.length - 1 ? prepareCtaDecor() : null]);
     const duration = reduced.matches ? 0 : 1050;
-    const motion = { duration, easing: 'cubic-bezier(.43,.05,.22,.98)', fill: 'forwards' };
+    const motion = { duration, fill: 'forwards' };
     const leftImage = direction > 0 ? front : back;
     const rightImage = direction > 0 ? back : front;
     const leftEdge = parseFloat(leftImage.style.left);
     const rightEdge = parseFloat(rightImage.style.left);
     const leftWidth = parseFloat(leftImage.style.width);
-    const seam = Math.min(150, art.clientWidth * .3);
-    const stride = cityDistances[Math.min(active, target)] * leftWidth / 1860;
+    const [sourceStride, sourceFeather, peakBlur] = citySeams[Math.min(active, target)];
+    const seam = Math.min(sourceFeather * leftWidth / 1860, art.clientWidth * .34);
+    const stride = sourceStride * leftWidth / 1860;
     const distance = leftEdge + Math.min(stride, leftWidth - seam) - rightEdge;
     const offset = px => 'translateX(' + px + 'px)';
     leftImage.style.zIndex = '0';
@@ -219,30 +222,29 @@ async function step(direction) {
     rightImage.style.maskImage = 'linear-gradient(to right, transparent, rgba(0,0,0,.15) ' + seam * .25 + 'px, rgba(0,0,0,.85) ' + seam * .75 + 'px, black ' + seam + 'px)';
     rightImage.style.maskSize = 'calc(100% + ' + seam + 'px) 100%';
     rightImage.style.maskRepeat = 'no-repeat';
-    const leftKeyframes = [{transform:offset(0)}, {transform:offset(-distance)}];
-    const rightKeyframes = [
-      {transform:offset(distance), maskPosition:'0px 0px'},
-      {transform:offset(0), maskPosition:-seam + 'px 0px'},
+    // Both panoramas move on the same timeline; the feather is fully clear
+    // before the final part of the movement settles.
+    const phases = [
+      [0, 0, 0, 0], [.16, .055, 0, .24], [.37, .30, .12, .91],
+      [.56, .64, .48, 1], [.76, .9, 1, .56], [1, 1, 1, 0],
     ];
-    if (direction < 0) {
-      leftKeyframes.reverse();
-      rightKeyframes.reverse();
-    }
+    const timeline = direction > 0 ? phases : [...phases].reverse().map(([time, ...phase]) => [1 - time, ...phase]);
+    const leftKeyframes = timeline.map(([time, position]) => ({offset:time, transform:offset(-distance * position)}));
+    const rightKeyframes = timeline.map(([time, position, feather]) => ({
+      offset:time, transform:offset(distance * (1 - position)), maskPosition:-seam * feather + 'px 0px',
+    }));
     const panLeft = leftImage.animate(leftKeyframes, motion);
     const panRight = rightImage.animate(rightKeyframes, motion);
-    const turnBlur = duration ? art.animate([
-      {filter:'blur(0px)'},
-      {filter:'blur(6px)', offset:.4},
-      {filter:'blur(5px)', offset:.64},
-      {filter:'blur(0px)'},
-    ], {duration, easing:'ease-in-out'}) : null;
-    const textOut = copy.animate([{opacity:1}, {opacity:1, offset:.2}, {opacity:0}], {...motion, duration:duration * .6});
+    const turnBlur = duration ? art.animate(timeline.map(([time, , , blur]) => ({
+      offset:time, filter:'blur(' + peakBlur * blur + 'px)',
+    })), motion) : null;
+    const textOut = copy.animate([{opacity:1}, {opacity:1, offset:.34}, {opacity:0}], {...motion, duration:duration * .74, easing:'ease-in-out'});
     const layoutChanges = active === scenes.length - 1 || target === scenes.length - 1;
     await (layoutChanges ? panRight.finished : textOut.finished);
     active = target;
     setContent();
     textOut.cancel();
-    copy.animate([{opacity:0}, {opacity:1}], {duration:duration * .4, easing:'ease-out'});
+    copy.animate([{opacity:0}, {opacity:1}], {duration:duration * .26, easing:'ease-out'});
     await panRight.finished;
     back.style.opacity = '1';
     front.style.opacity = '0';
