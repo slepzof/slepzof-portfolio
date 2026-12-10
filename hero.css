@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow: hidden; overscroll-behavior: none; }
+body { font: 16px/1.2 -apple-system, BlinkMacSystemFont, "SF Pro Display", Arial, sans-serif; color: #121212; background: #fff; }
+a { color: inherit; text-decoration: none; }
+p, h1 { margin: 0; }
+.hero {
+  --gutter: clamp(24px, 4.45vw, 100px);
+  --ribbon: clamp(55px, 8.9dvh, 90px);
+  position: fixed; inset: 0; height: 100dvh; overflow: hidden;
+  display: grid; grid-template-rows: minmax(0, 1fr) auto var(--ribbon);
+  touch-action: none;
+}
+.art { position: relative; overflow: hidden; background: #f5efe2; animation: art-in 680ms ease-out both; }
+.art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left center; }
+.art img:not([src]) { visibility: hidden; }
+@media (min-width: 761px) {
+  .hero:not(.final) .art img { scale: 1.12; transform-origin: left center; }
+}
+.header { position: absolute; z-index: 3; inset: 24px var(--gutter) auto; display: flex; justify-content: space-between; align-items: start; }
+.glass { border-radius: 999px; background: rgb(255 255 255 / .64); backdrop-filter: blur(14px); min-height: 40px; }
+.brand { padding: 8px 16px; font: 20px/24px Georgia, serif; white-space: nowrap; }
+.header nav, .header-actions { display: flex; align-items: center; gap: 24px; padding: 0 16px; font-size: 14px; }
+.header nav { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+.header-actions { padding-right: 0; gap: 10px; }
+.header-actions a { border-radius: 999px; background: #121212; color: white; padding: 12px 20px; }
+.mobile-menu { display: none; }
+.copy {
+  z-index: 1; background: white; display: grid; grid-template-columns: 1.4fr 1fr;
+  gap: clamp(24px, 4vw, 64px); align-items: center;
+  padding: clamp(22px, 7.2dvh, 84px) var(--gutter);
+  animation: copy-in 620ms 130ms ease-out both;
+}
+.eyebrow, .description { font-size: clamp(16px, 1.4vw, 24px); }
+h1 { margin-top: 4px; font-size: clamp(32px, min(3.9vw, 6.3dvh), 76px); font-weight: 550; line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
+em { color: #19c34a; font: normal 1.14em/0 "Great Vibes", cursive; }
+.actions { margin-top: clamp(14px, 3.3dvh, 36px); display: flex; align-items: center; gap: 4px; }
+.actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 999px; white-space: nowrap; font-weight: 500; }
+.primary { background: #f5f5f5; }
+.secondary { background: #f5f5f5; }
+.secondary[download] { background: transparent; color: #008aff; gap: 10px; padding-inline: 12px; }
+.hero[data-scene]:not([data-scene="0"]) .primary { background: #008aff; color: white; }
+.hero[data-scene]:not([data-scene="0"]):not(.final) .copy { grid-template-columns: 1.18fr 1fr; }
+.ribbon { display: flex; align-items: center; overflow: hidden; border-top: 1px solid #e2e2e2; z-index: 1; background: white; }
+.track { display: flex; width: max-content; will-change: transform; animation: ribbon-in 700ms 240ms ease-out both; }
+.track-group { display: flex; align-items: center; gap: 24px; padding: 0 24px 0 var(--gutter); flex: none; }
+.metric { flex: none; display: flex; align-items: center; gap: 6px; font-size: 11px; text-align: left; }
+.metric strong { display: flex; align-items: center; font-size: 24px; white-space: nowrap; }
+.metric strong img { width: 15px; height: 26px; }
+.metric strong img { filter: brightness(0) saturate(100%) invert(78%) sepia(36%) saturate(593%) hue-rotate(81deg); }
+.metric span { max-width: 116px; }
+.ribbon.focused .metric:not(.active) { filter: blur(2px); opacity: .75; }
+.metric.active strong { font-size: 34px; }
+.metric.active span { font-size: 14px; max-width: 160px; }
+.progress { position: absolute; z-index: 4; inset: auto 0 0; height: 4px; }
+.progress i { display: block; width: 2.5%; height: 100%; background: #19c34a; transition: width 500ms ease; }
+.hero.final .art { grid-row: 1 / -1; grid-column: 1; background: white; }
+.hero.final .art img { object-fit: fill; }
+.hero.final::after { content: ""; position: absolute; inset: auto 0 0 auto; width: min(27vw, 435px); height: 46%; background: url("./art/cta-flowers.jpg") right bottom / contain no-repeat; pointer-events: none; mask-image: linear-gradient(135deg, transparent 0%, black 17%); }
+.hero.final .copy { grid-row: 1 / -1; grid-column: 1; background: transparent; align-self: center; display: block; text-align: center; max-width: 1050px; justify-self: center; }
+.hero.final .copy h1 { font-size: clamp(30px, 5.5vw, 84px); }
+.hero.final .description { margin-top: 26px; }
+.hero.final .actions { justify-content: center; }
+.hero.final .ribbon { visibility: hidden; }
+@keyframes art-in { from { opacity: 0; transform: translateY(-18px); } }
+@keyframes copy-in { from { opacity: 0; transform: translateY(16px); } }
+@keyframes ribbon-in { from { opacity: 0; translate: 32px 0; } }
+
+@media (max-width: 760px) {
+  .hero { --gutter: 16px; --ribbon: clamp(54px, 7.3dvh, 68px); }
+  .header { top: max(20px, env(safe-area-inset-top)); }
+  .header nav, .header-actions, .brand span { display: none; }
+  .mobile-menu { display: block; text-align: center; min-width: 52px; }
+  .mobile-menu summary { list-style: none; cursor: pointer; padding: 10px 16px; }
+  .mobile-menu a { display: block; padding: 10px 14px; }
+  .art img { object-position: var(--crop, 14%) center; }
+  .hero.final .art img { object-fit: cover; object-position: 26% center; }
+  .hero.final .copy { align-self: start; margin-top: 19dvh; }
+  .hero.final::after { width: 58vw; height: 31%; }
+  .copy { display: flex; flex-direction: column; justify-content: start; text-align: center; gap: clamp(8px, 1.9dvh, 16px); padding: clamp(13px, 4.7dvh, 40px) 16px clamp(16px, 7.2dvh, 62px); }
+  .eyebrow, .description { font-size: clamp(13px, min(4.1vw, 2.13dvh), 17px); }
+  h1 { font-size: clamp(23px, min(8.1vw, 4.3dvh), 36px); }
+  .actions { justify-content: center; }
+  .actions a { min-height: clamp(34px, 4.75dvh, 42px); padding-inline: 20px; font-size: 14px; }
+  .track-group { gap: 24px; }
+  .metric strong { font-size: 23px; }
+  .metric { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
