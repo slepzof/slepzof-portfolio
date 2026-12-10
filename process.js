@@ -35,16 +35,18 @@ const workProcess = (() => {
   const rows = [...list.children];
   let position = 0;
   let busy = false;
-  let scrollFrame;
+  let industriesReached = false;
   const ctaStart = () => Math.max(0, industries.offsetTop - section.clientHeight);
 
   function allowsNativeScroll(direction) {
-    return !section.hidden && !busy && position === rows.length &&
+    return !section.hidden && !busy && industriesReached &&
       (direction >= 0 || section.scrollTop > ctaStart() + 2);
   }
 
   section.addEventListener('scroll', () => {
-    if (!busy && position === rows.length && section.scrollTop < ctaStart()) {
+    if (!busy && industriesReached && section.scrollTop <= ctaStart() + 1) {
+      industriesReached = false;
+      section.classList.remove('workflow-free');
       section.scrollTop = ctaStart();
     }
   }, {passive:true});
@@ -59,7 +61,10 @@ const workProcess = (() => {
     });
     cta.inert = !finished;
     industries.inert = !finished;
-    section.classList.toggle('workflow-free', finished);
+    if (!finished) {
+      industriesReached = false;
+      section.classList.remove('workflow-free');
+    }
     const listTop = list.getBoundingClientRect().top;
     const marker = row => {
       const label = row.querySelector('.workflow-label');
@@ -94,6 +99,28 @@ const workProcess = (() => {
     busy = false;
   }
 
+  function scrollToPosition(end, duration, onFinish) {
+    if (reduced.matches) {
+      section.scrollTop = end;
+      onFinish?.();
+      return;
+    }
+    busy = true;
+    const start = section.scrollTop;
+    const started = performance.now();
+    const animate = now => {
+      const progress = Math.min(1, (now - started) / duration);
+      section.scrollTop = start + (end - start) * (1 - (1 - progress) ** 3);
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        busy = false;
+        onFinish?.();
+      }
+    };
+    requestAnimationFrame(animate);
+  }
+
   function step(direction) {
     if (busy) return;
     const target = position + direction;
@@ -101,7 +128,15 @@ const workProcess = (() => {
       moveSection(false);
       return;
     }
-    if (target > rows.length) return;
+    if (target > rows.length) {
+      if (!industriesReached) {
+        scrollToPosition(industries.offsetTop, 650, () => {
+          industriesReached = true;
+          section.classList.add('workflow-free');
+        });
+      }
+      return;
+    }
     position = target;
     render();
     const node = rows[position] || cta;
@@ -109,20 +144,7 @@ const workProcess = (() => {
     const top = node.getBoundingClientRect().top - section.getBoundingClientRect().top + start;
     const inset = position === rows.length ? 0 : (section.clientWidth <= 700 ? 86 : 100);
     const end = position === 0 ? 0 : position === rows.length ? ctaStart() : top - inset;
-    if (reduced.matches) {
-      section.scrollTop = end;
-      return;
-    }
-    busy = true;
-    const started = performance.now();
-    const animate = now => {
-      const progress = Math.min(1, (now - started) / 650);
-      section.scrollTop = start + (end - start) * (1 - (1 - progress) ** 3);
-      if (progress < 1) scrollFrame = requestAnimationFrame(animate);
-      else busy = false;
-    };
-    cancelAnimationFrame(scrollFrame);
-    scrollFrame = requestAnimationFrame(animate);
+    scrollToPosition(end, 650);
   }
 
   beyond.addEventListener('beyond:advance', () => moveSection(true));
