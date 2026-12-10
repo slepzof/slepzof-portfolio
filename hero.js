@@ -30,6 +30,8 @@ let active = 0;
 let switching = false;
 let readyAt = performance.now() + 1100;
 let marquee;
+let transitionVersion = 0;
+let sceneAnimations = [];
 
 const overview = [
   ['6', 'лет опыта работы над дизайном продуктов'], ['264', 'завершённых проектов'],
@@ -209,6 +211,7 @@ async function step(direction) {
   }
   if (switching || performance.now() < readyAt || !scenes[target]) return;
   switching = true;
+  const version = ++transitionVersion;
   try {
     back.style.opacity = '0';
     front.style.zIndex = '0';
@@ -216,6 +219,7 @@ async function step(direction) {
     frameImage(back, target);
     back.src = picture(target);
     await Promise.all([back.decode(), target === scenes.length - 1 ? prepareCtaDecor() : null]);
+    if (version !== transitionVersion) return;
     const duration = reduced.matches ? 0 : 1050;
     const motion = { duration, fill: 'forwards' };
     const leftImage = direction > 0 ? front : back;
@@ -252,13 +256,16 @@ async function step(direction) {
       offset:time, filter:'blur(' + peakBlur * blur + 'px)',
     })), motion) : null;
     const textOut = copy.animate([{opacity:1}, {opacity:1, offset:.34}, {opacity:0}], {...motion, duration:duration * .74, easing:'ease-in-out'});
+    sceneAnimations = [panLeft, panRight, turnBlur, textOut].filter(Boolean);
     const layoutChanges = active === scenes.length - 1 || target === scenes.length - 1;
     await (layoutChanges ? panRight.finished : textOut.finished);
+    if (version !== transitionVersion) return;
     active = target;
     setContent();
     textOut.cancel();
-    copy.animate([{opacity:0}, {opacity:1}], {duration:duration * .26, easing:'ease-out'});
+    sceneAnimations.push(copy.animate([{opacity:0}, {opacity:1}], {duration:duration * .26, easing:'ease-out'}));
     await panRight.finished;
+    if (version !== transitionVersion) return;
     back.style.opacity = '1';
     front.style.opacity = '0';
     panLeft.cancel();
@@ -268,11 +275,52 @@ async function step(direction) {
     [front, back] = [back, front];
     warmNext();
   } catch (error) {
-    console.error('Не удалось загрузить сцену', error);
+    if (version === transitionVersion) {
+      console.error('Не удалось загрузить сцену', error);
+      settleHero();
+    }
   } finally {
-    readyAt = performance.now() + 450;
-    switching = false;
+    if (version === transitionVersion) {
+      readyAt = performance.now() + 450;
+      switching = false;
+    }
   }
+}
+
+function resetHeroInput() {
+  wheelTime = -Infinity;
+  wheelDelta = 0;
+  wheelUsed = false;
+  touchStart = null;
+  readyAt = performance.now();
+}
+
+function settleHero() {
+  ++transitionVersion;
+  sceneAnimations.forEach(animation => animation.cancel());
+  sceneAnimations = [];
+  switching = false;
+  const correct = [front, back].find(image => Number(image.dataset.frame) === active && image.getAttribute('src') === picture(active));
+  if (correct && correct !== front) [front, back] = [back, front];
+  front.src = picture(active);
+  for (const [image, visible] of [[front, true], [back, false]]) {
+    image.style.opacity = visible ? '1' : '0';
+    image.style.zIndex = visible ? '1' : '0';
+    image.style.maskImage = 'none';
+    image.style.maskSize = '';
+    image.style.maskRepeat = '';
+    image.style.maskPosition = '';
+  }
+  frameImage(front, active);
+  resetHeroInput();
+}
+
+function restoreHero(scene) {
+  active = Math.max(0, Math.min(scenes.length - 1, Number(scene) || 0));
+  setContent();
+  if (active === scenes.length - 1) prepareCtaDecor();
+  settleHero();
+  warmNext();
 }
 
 let wheelTime = -Infinity;
@@ -334,3 +382,78 @@ reduced.addEventListener('change', setRibbon);
 setContent();
 frameImage(front, 0);
 warmNext();
+
+/* Shared page lifecycle: BFCache, history navigation and visibility recovery. */
+const pageStateKey = 'slepzof-home-position-v1';
+function savePagePosition() {
+  const snapshot = {scene: active, skills: skillsDeck.snapshot(), workflow: workProcess.snapshot(), industry: industryMotion.snapshot()};
+  try {
+    history.replaceState({...history.state, [pageStateKey]: snapshot}, '');
+    sessionStorage.setItem(pageStateKey, JSON.stringify(snapshot));
+  } catch (_) { /* BFCache still preserves the live document if storage is unavailable. */ }
+}
+
+function readPagePosition() {
+  try {
+    const nav = performance.getEntriesByType('navigation')[0];
+    if (nav?.type === 'back_forward') return history.state?.[pageStateKey] ?? JSON.parse(sessionStorage.getItem(pageStateKey) || 'null');
+    if (nav?.type === 'navigate' && document.referrer) {
+      const ref = new URL(document.referrer);
+      const base = new URL('./', location.href);
+      if (ref.origin === base.origin && ref.pathname.startsWith(base.pathname) && ref.pathname !== base.pathname && ref.pathname !== base.pathname + 'index.html') {
+        return JSON.parse(sessionStorage.getItem(pageStateKey) || 'null');
+      }
+    }
+  } catch (_) {}
+  return null;
+}
+
+function restorePagePosition(snapshot) {
+  restoreHero(snapshot.scene);
+  skillsDeck.restore(snapshot.skills || {open:false, position:0});
+  workProcess.restore(snapshot.workflow || {open:false, position:0});
+  if (snapshot.industry) industryMotion.restore(snapshot.industry);
+}
+
+function resumePage(replay = false) {
+  resetHeroInput();
+  updateFraming();
+  if (active === 0 && !reduced.matches) {
+    if (!marquee || marquee.playState === 'idle' || marquee.playState === 'finished') setRibbon();
+    else if (marquee.playState === 'paused') marquee.play();
+  }
+  industryMotion.resume(replay);
+}
+
+const savedPagePosition = readPagePosition();
+if (savedPagePosition) {
+  restorePagePosition(savedPagePosition);
+  requestAnimationFrame(() => { if (savedPagePosition.workflow?.open) workProcess.restore(savedPagePosition.workflow); resumePage(true); });
+}
+
+window.addEventListener('pagehide', () => {
+  industryMotion.suspend();
+  marquee?.pause();
+  if (switching) settleHero();
+  skillsDeck.settle();
+  workProcess.settle();
+  savePagePosition();
+});
+
+window.addEventListener('pageshow', event => {
+  if (event.persisted) {
+    if (switching) settleHero();
+    skillsDeck.settle();
+    workProcess.settle();
+    resumePage(true);
+  }
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    industryMotion.suspend();
+    marquee?.pause();
+  } else {
+    resumePage(false);
+  }
+});

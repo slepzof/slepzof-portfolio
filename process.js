@@ -36,6 +36,11 @@ const workProcess = (() => {
   let position = 0;
   let busy = false;
   let industriesReached = false;
+  let transitionVersion = 0;
+  let pendingOpen = null;
+  let pendingScroll = null;
+  let frame = 0;
+  let sectionAnimations = [];
   const ctaStart = () => Math.max(0, industries.offsetTop - section.clientHeight);
 
   function allowsNativeScroll(direction) {
@@ -78,6 +83,8 @@ const workProcess = (() => {
 
   async function moveSection(entering) {
     busy = true;
+    pendingOpen = entering;
+    const version = ++transitionVersion;
     if (entering) {
       section.hidden = false;
       beyond.inert = true;
@@ -91,12 +98,17 @@ const workProcess = (() => {
         beyond.animate(keyframes('0 0', '0 -100%'), options),
         section.animate(keyframes('0 100%', '0 0'), options),
       ];
-      await Promise.all(animations.map(animation => animation.finished));
+      sectionAnimations = animations;
+      try { await Promise.all(animations.map(animation => animation.finished)); }
+      catch (error) { if (version === transitionVersion) settle(); return; }
+      if (version !== transitionVersion) return;
       animations.forEach(animation => animation.cancel());
     }
     section.hidden = !entering;
     beyond.inert = entering;
     busy = false;
+    pendingOpen = null;
+    sectionAnimations = [];
   }
 
   function scrollToPosition(end, duration, onFinish) {
@@ -106,19 +118,24 @@ const workProcess = (() => {
       return;
     }
     busy = true;
+    const version = ++transitionVersion;
+    pendingScroll = {end, onFinish};
     const start = section.scrollTop;
     const started = performance.now();
     const animate = now => {
+      if (version !== transitionVersion) return;
       const progress = Math.min(1, (now - started) / duration);
       section.scrollTop = start + (end - start) * (1 - (1 - progress) ** 3);
       if (progress < 1) {
-        requestAnimationFrame(animate);
+        frame = requestAnimationFrame(animate);
       } else {
+        frame = 0;
+        pendingScroll = null;
         busy = false;
         onFinish?.();
       }
     };
-    requestAnimationFrame(animate);
+    frame = requestAnimationFrame(animate);
   }
 
   function step(direction) {
@@ -147,7 +164,44 @@ const workProcess = (() => {
     scrollToPosition(end, 650);
   }
 
+  function settle() {
+    if (!busy) return;
+    ++transitionVersion;
+    cancelAnimationFrame(frame);
+    frame = 0;
+    sectionAnimations.forEach(animation => animation.cancel());
+    sectionAnimations = [];
+    if (pendingOpen !== null) {
+      section.hidden = !pendingOpen;
+      beyond.inert = pendingOpen;
+      pendingOpen = null;
+    }
+    const scroll = pendingScroll;
+    pendingScroll = null;
+    if (scroll) {
+      section.scrollTop = scroll.end;
+      scroll.onFinish?.();
+    }
+    busy = false;
+  }
+
+  function snapshot() { return {open: !section.hidden, position, industriesReached, scrollTop: section.scrollTop}; }
+
+  function restore(state) {
+    settle();
+    position = Math.max(0, Math.min(rows.length, Number(state.position) || 0));
+    const opened = Boolean(state.open);
+    section.hidden = !opened;
+    beyond.inert = opened;
+    industriesReached = opened && position === rows.length && Boolean(state.industriesReached);
+    section.classList.toggle('workflow-free', industriesReached);
+    if (opened) {
+      render();
+      section.scrollTop = Math.max(0, Number(state.scrollTop) || 0);
+    }
+  }
+
   beyond.addEventListener('beyond:advance', () => moveSection(true));
   window.addEventListener('resize', () => { if (!section.hidden) render(); });
-  return {isOpen: () => !section.hidden, step, allowsNativeScroll};
+  return {isOpen: () => !section.hidden, step, allowsNativeScroll, snapshot, restore, settle};
 })();

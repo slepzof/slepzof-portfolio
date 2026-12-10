@@ -22,6 +22,9 @@ const skillsDeck = (() => {
   let position = 0;
   let nextInputAt = 0;
   let movingBetweenSections = false;
+  let transitionVersion = 0;
+  let pendingOpen = null;
+  let sectionAnimations = [];
 
   const cards = [...skills, ...skills].map(([title, description, points], index) => {
     const card = document.createElement('article');
@@ -63,6 +66,8 @@ const skillsDeck = (() => {
   async function moveSection(entering) {
     if (movingBetweenSections || entering === !section.hidden) return;
     movingBetweenSections = true;
+    pendingOpen = entering;
+    const version = ++transitionVersion;
     if (entering) {
       section.hidden = false;
       hiddenLayers.forEach(node => { node.inert = true; });
@@ -78,7 +83,10 @@ const skillsDeck = (() => {
         ...[...hiddenLayers].map(node => node.animate(vertical('0 0', '0 -100dvh'), options)),
         section.animate(vertical('0 100dvh', '0 0'), options),
       ];
-      await Promise.all(animations.map(animation => animation.finished));
+      sectionAnimations = animations;
+      try { await Promise.all(animations.map(animation => animation.finished)); }
+      catch (error) { if (version === transitionVersion) settle(); return; }
+      if (version !== transitionVersion) return;
       hero.classList.toggle('skills-open', entering);
       section.hidden = !entering;
       animations.forEach(animation => animation.cancel());
@@ -95,11 +103,30 @@ const skillsDeck = (() => {
     }
     nextInputAt = performance.now() + 180;
     movingBetweenSections = false;
+    pendingOpen = null;
+    sectionAnimations = [];
   }
+  function restore(state) {
+    ++transitionVersion;
+    sectionAnimations.forEach(animation => animation.cancel());
+    sectionAnimations = [];
+    pendingOpen = null;
+    movingBetweenSections = false;
+    nextInputAt = 0;
+    position = Math.max(0, Math.min(skills.length - 1, Number(state.position) || 0));
+    const opened = Boolean(state.open);
+    section.hidden = !opened;
+    section.inert = false;
+    hero.classList.toggle('skills-open', opened);
+    hiddenLayers.forEach(node => { node.inert = opened; });
+    render();
+  }
+  function snapshot() { return {open: pendingOpen ?? !section.hidden, position}; }
+  function settle() { if (movingBetweenSections) restore(snapshot()); else nextInputAt = 0; }
   const open = () => moveSection(true);
   entry.addEventListener('click', open);
   return {
-    open, step,
+    open, step, snapshot, restore, settle,
     isOpen: () => !section.hidden,
     setAvailable: available => { entry.hidden = !available; },
   };

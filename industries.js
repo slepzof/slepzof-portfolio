@@ -1,4 +1,4 @@
-(() => {
+const industryMotion = (() => {
   const section = document.querySelector('.industries');
   const wheel = section.querySelector('.industry-wheel');
   const count = section.querySelector('strong');
@@ -37,21 +37,78 @@
   }
 
   let position = initial;
+  let origin = initial;
+  let elapsed = 0;
+  let lastFrame = null;
+  let frame = 0;
+  let visible = false;
+  let suspended = false;
+  const duration = 16000;
   render(position);
   new ResizeObserver(() => render(position)).observe(wheel);
-  const observer = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting || entry.intersectionRatio < .45) return;
-    observer.disconnect();
+
+  function pause() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    lastFrame = null;
+  }
+
+  function animate(now) {
+    frame = 0;
+    if (!visible || suspended || document.hidden || motion.matches) { lastFrame = null; return; }
+    if (lastFrame !== null) elapsed = Math.min(duration, elapsed + Math.max(0, now - lastFrame));
+    lastFrame = now;
+    const t = elapsed / duration;
+    position = origin + length * (t - .18 * Math.sin(2 * Math.PI * t) / (2 * Math.PI));
     render(position);
-    if (motion.matches) return;
-    const start = performance.now();
-    const animate = now => {
-      const t = Math.min(1, (now - start) / 16000);
-      position = initial + length * (t - .18 * Math.sin(2 * Math.PI * t) / (2 * Math.PI));
-      render(position);
-      if (t < 1) requestAnimationFrame(animate);
-    };
-    requestAnimationFrame(animate);
+    if (t < 1) frame = requestAnimationFrame(animate);
+    else lastFrame = null;
+  }
+
+  function start() {
+    if (frame || !visible || suspended || document.hidden || motion.matches || elapsed >= duration) return;
+    lastFrame = null;
+    frame = requestAnimationFrame(animate);
+  }
+
+  function reset() {
+    pause();
+    origin = ((Math.round(position) % length) + length) % length;
+    position = origin;
+    elapsed = 0;
+    render(position);
+  }
+
+  const observer = new IntersectionObserver(([entry]) => {
+    const next = entry.isIntersecting && entry.intersectionRatio >= .45;
+    if (next === visible) return;
+    visible = next;
+    if (visible) { if (elapsed >= duration) reset(); start(); }
+    else pause();
   }, {root: section.closest('.workflow'), threshold: .45});
   observer.observe(section);
+  motion.addEventListener('change', () => { if (motion.matches) pause(); else start(); });
+
+  function suspend() { suspended = true; pause(); }
+  function resume(replay = false) {
+    suspended = false;
+    if (replay && elapsed >= duration) reset();
+    // Observer can be delayed after BFCache restoration: recheck geometry now.
+    const viewport = section.closest('.workflow');
+    const rect = section.getBoundingClientRect();
+    const root = viewport.getBoundingClientRect();
+    const overlap = Math.max(0, Math.min(rect.bottom, root.bottom) - Math.max(rect.top, root.top));
+    visible = !viewport.hidden && rect.height > 0 && overlap / rect.height >= .45;
+    render(position);
+    start();
+  }
+  function snapshot() { return {position, origin, elapsed}; }
+  function restore(state) {
+    pause();
+    origin = Number.isFinite(state.origin) ? state.origin : initial;
+    elapsed = Math.max(0, Math.min(duration, Number(state.elapsed) || 0));
+    position = Number.isFinite(state.position) ? state.position : origin;
+    render(position);
+  }
+  return {suspend, resume, snapshot, restore};
 })();
