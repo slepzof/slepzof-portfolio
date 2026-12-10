@@ -13,16 +13,17 @@ p, h1 { margin: 0; }
   touch-action: none;
 }
 .art { position: relative; overflow: hidden; background: #f5efe2; animation: art-in 680ms ease-out both; }
-.art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left center; }
+.art img { position: absolute; max-width: none; top: 0; left: 0; width: 100%; height: 100%; object-fit: fill; transform-origin: left top; }
 .art img:not([src]) { visibility: hidden; }
-@media (min-width: 761px) {
-  .hero:not(.final) .art img { scale: 1.12; transform-origin: left center; }
-}
+.brush-definitions { position: absolute; pointer-events: none; }
 .header { position: absolute; z-index: 3; inset: 24px var(--gutter) auto; display: flex; justify-content: space-between; align-items: start; }
 .glass { border-radius: 999px; background: rgb(255 255 255 / .64); backdrop-filter: blur(14px); min-height: 40px; }
 .brand { padding: 8px 16px; font: 20px/24px Georgia, serif; white-space: nowrap; }
 .header nav, .header-actions { display: flex; align-items: center; gap: 24px; padding: 0 16px; font-size: 14px; }
 .header nav { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+.header nav a, .header-actions span { display: flex; align-items: center; gap: 5px; }
+.header nav img { width: 14px; height: 14px; }
+.header-actions span img { width: 16px; height: 16px; object-fit: contain; }
 .header-actions { padding-right: 0; gap: 10px; }
 .header-actions a { border-radius: 999px; background: #121212; color: white; padding: 12px 20px; }
 .mobile-menu { display: none; }
@@ -34,12 +35,13 @@ p, h1 { margin: 0; }
 }
 .eyebrow, .description { font-size: clamp(16px, 1.4vw, 24px); }
 h1 { margin-top: 4px; font-size: clamp(32px, min(3.9vw, 6.3dvh), 76px); font-weight: 550; line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
-em { color: #19c34a; font: normal 1.14em/0 "Great Vibes", cursive; }
+em { display: inline-block; color: transparent; -webkit-text-stroke: .05em #19c34a; font: normal 1.24em/.01 "Great Vibes", cursive; filter: url(#dry-brush); white-space: nowrap; }
 .actions { margin-top: clamp(14px, 3.3dvh, 36px); display: flex; align-items: center; gap: 4px; }
 .actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 999px; white-space: nowrap; font-weight: 500; }
 .primary { background: #f5f5f5; }
 .secondary { background: #f5f5f5; }
 .secondary[download] { background: transparent; color: #008aff; gap: 10px; padding-inline: 12px; }
+.secondary[download] img { width: 17px; height: 17px; }
 .hero[data-scene]:not([data-scene="0"]) .primary { background: #008aff; color: white; }
 .hero[data-scene]:not([data-scene="0"]):not(.final) .copy { grid-template-columns: 1.18fr 1fr; }
 .ribbon { display: flex; align-items: center; overflow: hidden; border-top: 1px solid #e2e2e2; z-index: 1; background: white; }
@@ -47,20 +49,21 @@ em { color: #19c34a; font: normal 1.14em/0 "Great Vibes", cursive; }
 .track-group { display: flex; align-items: center; gap: 24px; padding: 0 24px 0 var(--gutter); flex: none; }
 .metric { flex: none; display: flex; align-items: center; gap: 6px; font-size: 11px; text-align: left; }
 .metric strong { display: flex; align-items: center; font-size: 24px; white-space: nowrap; }
-.metric strong img { width: 15px; height: 26px; }
-.metric strong img { filter: brightness(0) saturate(100%) invert(78%) sepia(36%) saturate(593%) hue-rotate(81deg); }
-.metric span { max-width: 116px; }
+.metric strong img { width: 16px; height: 28px; }
+.metric span { white-space: nowrap; }
 .ribbon.focused .metric:not(.active) { filter: blur(2px); opacity: .75; }
 .metric.active strong { font-size: 34px; }
-.metric.active span { font-size: 14px; max-width: 160px; }
+.metric.active span { font-size: 14px; }
 .progress { position: absolute; z-index: 4; inset: auto 0 0; height: 4px; }
 .progress i { display: block; width: 2.5%; height: 100%; background: #19c34a; transition: width 500ms ease; }
 .hero.final .art { grid-row: 1 / -1; grid-column: 1; background: white; }
-.hero.final .art img { object-fit: fill; }
-.hero.final::after { content: ""; position: absolute; inset: auto 0 0 auto; width: min(27vw, 435px); height: 46%; background: url("./art/cta-flowers.jpg") right bottom / contain no-repeat; pointer-events: none; mask-image: linear-gradient(135deg, transparent 0%, black 17%); }
+.hero.final::before, .hero.final::after { content: ""; position: absolute; z-index: 1; bottom: 0; pointer-events: none; animation: copy-in 560ms ease-out both; }
+.hero.final::before { left: 0; width: min(26.8vw, 55dvh); aspect-ratio: 386 / 493; background: url("./art/cta-left.webp") left bottom / contain no-repeat; }
+.hero.final::after { right: 0; width: min(44.3vw, 71dvh); aspect-ratio: 638 / 636; background: url("./art/cta-right.webp") right bottom / contain no-repeat; }
 .hero.final .copy { grid-row: 1 / -1; grid-column: 1; background: transparent; align-self: center; display: block; text-align: center; max-width: 1050px; justify-self: center; }
+.hero.final .copy { z-index: 2; }
 .hero.final .copy h1 { font-size: clamp(30px, 5.5vw, 84px); }
-.hero.final .description { margin-top: 26px; }
+.hero.final .description { max-width: 710px; margin: 30px auto 0; font-size: clamp(17px, 2.2vw, 32px); }
 .hero.final .actions { justify-content: center; }
 .hero.final .ribbon { visibility: hidden; }
 @keyframes art-in { from { opacity: 0; transform: translateY(-18px); } }
@@ -72,13 +75,14 @@ em { color: #19c34a; font: normal 1.14em/0 "Great Vibes", cursive; }
   .header { top: max(20px, env(safe-area-inset-top)); }
   .header nav, .header-actions, .brand span { display: none; }
   .mobile-menu { display: block; text-align: center; min-width: 52px; }
-  .mobile-menu summary { list-style: none; cursor: pointer; padding: 10px 16px; }
+  .mobile-menu summary { list-style: none; cursor: pointer; padding: 12px 16px; }
+  .mobile-menu summary svg { display: block; width: 16px; height: 16px; margin: auto; }
   .mobile-menu a { display: block; padding: 10px 14px; }
-  .art img { object-position: var(--crop, 14%) center; }
-  .hero.final .art img { object-fit: cover; object-position: 26% center; }
   .hero.final .copy { align-self: start; margin-top: 19dvh; }
-  .hero.final::after { width: 58vw; height: 31%; }
-  .copy { display: flex; flex-direction: column; justify-content: start; text-align: center; gap: clamp(8px, 1.9dvh, 16px); padding: clamp(13px, 4.7dvh, 40px) 16px clamp(16px, 7.2dvh, 62px); }
+  .hero.final .description { font-size: 16px; margin-top: 18px; }
+  .hero.final::before { display: none; }
+  .hero.final::after { width: min(100vw, 49dvh); }
+  .copy { display: flex; flex-direction: column; justify-content: start; text-align: center; gap: clamp(8px, 1.9dvh, 16px); padding: clamp(13px, 4.7dvh, 40px) 16px clamp(16px, 8.7dvh, 74px); }
   .eyebrow, .description { font-size: clamp(13px, min(4.1vw, 2.13dvh), 17px); }
   h1 { font-size: clamp(23px, min(8.1vw, 4.3dvh), 36px); }
   .actions { justify-content: center; }

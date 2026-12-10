@@ -37,6 +37,60 @@ const overview = [
   ['160k+', 'привлечённых лидов для разных тематик'], ['5', 'лет создаю рекламные воронки и посевы'],
 ];
 const projectMetrics = scenes.slice(1, -1).map(scene => scene.slice(5));
+// Each pair records the image's left offset and rendered width in the
+// corresponding desktop and mobile PDF. The viewport clips the excess.
+const framing = [
+  [[-29.23, 1918.46], [-149.46, 1342.92]],
+  [[-.91, 1861.82], [-80.64, 1303.27]],
+  [[0, 1860], [-120, 1302]],
+  [[-29.23, 1918.46], [-116.46, 1342.92]],
+  [[-.91, 1861.82], [-73.64, 1303.27]],
+  [[-32.25, 1942.5], [-22.57, 1359.75]],
+  [[0, 1860], [-63, 1302]],
+  [[0, 1860], [-148, 1302]],
+  [[-1, 1863], [-.7, 1304.1]],
+  [[0, 1860], [-146, 1302]],
+  // The delivered CTA JPG already has the source offset baked in.
+  [[0, 1860], [-75, 1302]],
+];
+const metricLines = [
+  ['лет опыта работы над', 'дизайном продуктов'], ['завершённых', 'проектов'],
+  ['обученных с нуля', 'специалиста'], ['сотрудника было', 'в прямом подчинении'],
+  ['привлечённых лидов', 'для разных тематик'], ['лет создаю рекламные', 'воронки и посевы'],
+  ['оценка удобства по', 'результатам опроса'], ['спроектированных', 'сложных сценариев'],
+  ['пиковое значение', 'пользователей'], ['общая оценка', 'приложения'],
+  ['доход с РК в', '80к рублей'], ['сюжетных', 'игровых сцен'],
+  ['заказов в приложении', 'за 2 недели работы'], ['дней от идеи', 'до презентации'],
+  ['обученных специалиста', 'с нуля до результата'],
+];
+const labels = new Map([...overview, ...projectMetrics].map(([, label], index) => [label, metricLines[index]]));
+const art = hero.querySelector('.art');
+
+function frameImage(image, index) {
+  const isMobile = mobile.matches;
+  const isFinal = index === scenes.length - 1;
+  const [offset, referenceWidth] = framing[index][Number(isMobile)];
+  const referenceFrame = isMobile ? 393 : 1440;
+  const referenceHeight = isMobile ? 420 : 540;
+  const widthRatio = art.clientWidth / referenceFrame;
+  const scale = isFinal
+    ? widthRatio
+    : Math.max(widthRatio, art.clientHeight / referenceHeight);
+  const width = referenceWidth * scale;
+  Object.assign(image.style, {
+    left: offset * scale + 'px',
+    width: width + 'px',
+    height: width / 3.1 + 'px',
+  });
+  image.dataset.frame = index;
+}
+
+function updateFraming() {
+  for (const image of [front, back]) {
+    if (image.dataset.frame !== undefined) frameImage(image, Number(image.dataset.frame));
+  }
+}
+new ResizeObserver(updateFraming).observe(art);
 
 function createMetrics(items, highlight, clone = false) {
   const group = document.createElement('div');
@@ -54,7 +108,8 @@ function createMetrics(items, highlight, clone = false) {
       if (side === 'left') number.append(value);
     }
     const text = document.createElement('span');
-    text.textContent = label;
+    const [first, second] = labels.get(label);
+    text.append(first, document.createElement('br'), second);
     item.append(number, text);
     group.append(item);
   });
@@ -91,7 +146,7 @@ function setContent() {
     : body;
   primary.textContent = isFinal ? 'Обсудить проект' : isFirst ? (mobile.matches ? 'Связаться' : 'Смотреть кейсы') : 'Открыть кейс';
   primary.href = isFinal || (isFirst && mobile.matches) ? './contact/' : isFirst ? './projects/' : './cases/' + scenes[active][0] + '/';
-  secondary.innerHTML = isFirst || isFinal ? 'Скачать CV <span aria-hidden="true">↓</span>' : 'Связаться';
+  secondary.innerHTML = isFirst || isFinal ? 'Скачать CV <img src="./art/download.svg" alt="">' : 'Связаться';
   secondary.toggleAttribute('download', isFirst || isFinal);
   secondary.href = isFirst || isFinal ? './resume.pdf' : './contact/';
   const percent = isFirst ? 2.5 : 100 * (active + 1) / scenes.length;
@@ -115,7 +170,7 @@ async function step(direction) {
     back.style.opacity = '0';
     front.style.zIndex = '0';
     back.style.zIndex = '1';
-    back.style.setProperty('--crop', scenes[target][1] + '%');
+    frameImage(back, target);
     back.src = picture(target);
     await back.decode();
     const duration = reduced.matches ? 0 : 660;
@@ -185,7 +240,11 @@ document.addEventListener('keydown', event => {
   event.preventDefault();
   if (!event.repeat) step(directions[event.key]);
 });
-mobile.addEventListener('change', setContent);
+mobile.addEventListener('change', () => {
+  setContent();
+  updateFraming();
+});
 reduced.addEventListener('change', setRibbon);
 setContent();
+frameImage(front, 0);
 warmNext();
