@@ -147,7 +147,7 @@
   .workflow-detail ul { margin-top: 12px; }
   .workflow-art { width: min(100%, 37dvh); justify-self: center; }
   .workflow-cta { min-height: clamp(530px, 70dvh, 660px); padding: 106px 26px 130px; }
-  .workflow-cta-left { width: 51vw; max-width: 245px; left: -8vw; top: -13vw; }
+  .workflow-cta-left { width: 51vw; max-width: 245px; left: -11vw; top: max(-100px, -22vw); }
   .workflow-cta-right { width: 58vw; max-width: 276px; right: -9vw; }
   .workflow-desktop-break { display: none; }
   .workflow-cta h2 { font-size: clamp(30px, 9.5vw, 45px); }
