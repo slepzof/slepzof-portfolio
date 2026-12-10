@@ -149,10 +149,21 @@ function setContent() {
 }
 
 const picture = index => './art/' + scenes[index][0] + '.jpg';
+const ctaDecor = [...hero.querySelectorAll('.cta-decor')];
+let ctaDecorReady;
+function prepareCtaDecor() {
+  ctaDecorReady ??= Promise.allSettled(ctaDecor.map(image => {
+    image.src = image.dataset.src;
+    return image.decode();
+  }));
+  return ctaDecorReady;
+}
+
 function warmNext() {
   for (const index of [active - 1, active + 1]) {
     if (scenes[index]) new Image().src = picture(index);
   }
+  if (active >= scenes.length - 2) prepareCtaDecor();
 }
 
 async function step(direction) {
@@ -165,7 +176,7 @@ async function step(direction) {
     back.style.zIndex = '1';
     frameImage(back, target);
     back.src = picture(target);
-    await back.decode();
+    await Promise.all([back.decode(), target === scenes.length - 1 ? prepareCtaDecor() : null]);
     const duration = reduced.matches ? 0 : 660;
     const motion = { duration, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'forwards' };
     const enter = back.animate([
