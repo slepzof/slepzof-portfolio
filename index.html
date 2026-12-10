@@ -7,9 +7,12 @@
   <link rel="stylesheet" href="./hero.css?v=10">
   <link rel="stylesheet" href="./beyond.css?v=3">
   <script src="./beyond.js?v=4" defer></script>
-  <link rel="stylesheet" href="./process.css?v=5">
-  <script src="./process.js?v=1" defer></script>
-  <script src="./hero.js?v=15" defer></script>
+  <link rel="stylesheet" href="./process.css?v=6">
+  <link rel="stylesheet" href="./industries.css?v=1">
+  <script src="./industry-data.js?v=1" defer></script>
+  <script src="./industries.js?v=1" defer></script>
+  <script src="./process.js?v=2" defer></script>
+  <script src="./hero.js?v=16" defer></script>
 </head>
 <body>
   <main class="hero">
@@ -68,6 +71,14 @@
           <a href="./contact/">Обсудить проект</a>
         </div>
       </div>
+      <section class="industries" aria-labelledby="industries-title">
+        <h2 id="industries-title">Мой опыт в разных сферах</h2>
+        <div class="industry-wheel" aria-hidden="true"></div>
+        <div class="industry-details">
+          <div class="industry-metric"><svg viewBox="0 0 24 24" aria-hidden="true"><path></path></svg><strong></strong></div>
+          <a class="industry-link" href="./projects/">показать проекты <span aria-hidden="true">›</span></a>
+        </div>
+      </section>
       <p class="beyond-status" aria-live="polite"></p>
     </section>
   </main>

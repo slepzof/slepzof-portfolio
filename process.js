@@ -3,6 +3,7 @@ const workProcess = (() => {
   const beyond = document.querySelector('.beyond');
   const list = section.querySelector('.workflow-steps');
   const cta = section.querySelector('.workflow-cta');
+  const industries = section.querySelector('.industries');
   const status = section.querySelector('[aria-live]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const skills = {
@@ -35,6 +36,18 @@ const workProcess = (() => {
   let position = 0;
   let busy = false;
   let scrollFrame;
+  const ctaStart = () => Math.max(0, industries.offsetTop - section.clientHeight);
+
+  function allowsNativeScroll(direction) {
+    return !section.hidden && !busy && position === rows.length &&
+      (direction >= 0 || section.scrollTop > ctaStart() + 2);
+  }
+
+  section.addEventListener('scroll', () => {
+    if (!busy && position === rows.length && section.scrollTop < ctaStart()) {
+      section.scrollTop = ctaStart();
+    }
+  }, {passive:true});
 
   function render() {
     const finished = position === rows.length;
@@ -45,6 +58,8 @@ const workProcess = (() => {
       else row.removeAttribute('aria-current');
     });
     cta.inert = !finished;
+    industries.inert = !finished;
+    section.classList.toggle('workflow-free', finished);
     const listTop = list.getBoundingClientRect().top;
     const marker = row => {
       const label = row.querySelector('.workflow-label');
@@ -93,7 +108,7 @@ const workProcess = (() => {
     const start = section.scrollTop;
     const top = node.getBoundingClientRect().top - section.getBoundingClientRect().top + start;
     const inset = position === rows.length ? 0 : (section.clientWidth <= 700 ? 86 : 100);
-    const end = position === 0 ? 0 : Math.min(top - inset, section.scrollHeight - section.clientHeight);
+    const end = position === 0 ? 0 : position === rows.length ? ctaStart() : top - inset;
     if (reduced.matches) {
       section.scrollTop = end;
       return;
@@ -112,5 +127,5 @@ const workProcess = (() => {
 
   beyond.addEventListener('beyond:advance', () => moveSection(true));
   window.addEventListener('resize', () => { if (!section.hidden) render(); });
-  return {isOpen: () => !section.hidden, step};
+  return {isOpen: () => !section.hidden, step, allowsNativeScroll};
 })();

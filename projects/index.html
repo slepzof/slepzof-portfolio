@@ -1,1 +1,36 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Проекты</title><style>body{margin:48px auto;padding:0 24px;max-width:860px;font:18px/1.5 system-ui;color:#121212}a{color:#007aff}img{width:100%;border-radius:14px}</style><a href=../>← SLEPZOF</a><main><h1>Проекты</h1><ul><li><a href=../cases/hash-hedge/>HASH HEDGE</a></li><li><a href=../cases/onlinesklad/>ONLINESKLAD</a></li><li><a href=../cases/duckmaster/>DUCKMASTER</a></li><li><a href=../cases/sober-driver/>SOBER DRIVER</a></li><li><a href=../cases/apple-bar/>APPLE BAR</a></li><li><a href=../cases/dead-choices/>DEAD CHOICE</a></li><li><a href=../cases/vezu-edu/>ВЕЗУ ЕДУ</a></li><li><a href=../cases/aicors/>AICOUR</a></li><li><a href=../cases/bonape/>BONAPE</a></li></ul></main></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проекты · SLEPZOF</title>
+  <script src="../industry-data.js?v=1" defer></script>
+  <script src="./filter.js?v=1" defer></script>
+  <style>
+    body { margin: 48px auto; padding: 0 24px; max-width: 860px; font: 18px/1.5 system-ui; color: #121212; }
+    a { color: #006bd4; }
+    label { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    select { max-width: 100%; padding: 8px; font: inherit; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <a href="../">← SLEPZOF</a>
+  <main>
+    <h1>Проекты</h1>
+    <label hidden>Индустрия <select><option value="">Все индустрии</option></select></label>
+    <p id="project-status" aria-live="polite"></p>
+    <ul class="project-list">
+      <li data-industry="fintech"><a href="../cases/hash-hedge/">HASH HEDGE</a></li>
+      <li data-industry="commerce"><a href="../cases/onlinesklad/">ONLINESKLAD</a></li>
+      <li data-industry="gaming"><a href="../cases/duckmaster/">DUCKMASTER</a></li>
+      <li data-industry="automotive"><a href="../cases/sober-driver/">SOBER DRIVER</a></li>
+      <li data-industry="commerce"><a href="../cases/apple-bar/">APPLE BAR</a></li>
+      <li data-industry="gaming"><a href="../cases/dead-choices/">DEAD CHOICE</a></li>
+      <li data-industry="food"><a href="../cases/vezu-edu/">ВЕЗУ ЕДУ</a></li>
+      <li data-industry="edtech"><a href="../cases/aicors/">AICOUR</a></li>
+      <li data-industry="edtech"><a href="../cases/bonape/">BONAPE</a></li>
+    </ul>
+  </main>
+</body>
+</html>

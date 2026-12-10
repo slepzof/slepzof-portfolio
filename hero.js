@@ -279,6 +279,8 @@ let wheelTime = -Infinity;
 let wheelDelta = 0;
 let wheelUsed = false;
 hero.addEventListener('wheel', event => {
+  const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+  if (workProcess.allowsNativeScroll(delta)) return;
   event.preventDefault();
   const now = performance.now();
   if (now - wheelTime > 180) {
@@ -287,7 +289,6 @@ hero.addEventListener('wheel', event => {
   }
   wheelTime = now;
   if (wheelUsed) return;
-  const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
   wheelDelta += delta * (event.deltaMode ? 16 : 1);
   if (Math.abs(wheelDelta) >= 55) {
     wheelUsed = true;
@@ -299,6 +300,12 @@ let touchStart;
 hero.addEventListener('touchstart', event => {
   touchStart = event.touches.length === 1 ? event.touches[0] : null;
 }, {passive:true});
+hero.addEventListener('touchmove', event => {
+  if (touchStart && workProcess.allowsNativeScroll(0) &&
+      !workProcess.allowsNativeScroll(-1) && event.touches[0].clientY > touchStart.clientY + 8 &&
+      event.cancelable) event.preventDefault();
+}, {passive:false});
+hero.addEventListener('touchcancel', () => { touchStart = null; });
 hero.addEventListener('touchend', event => {
   if (!touchStart) return;
   const touch = event.changedTouches[0];
@@ -306,11 +313,16 @@ hero.addEventListener('touchend', event => {
   const y = touchStart.clientY - touch.clientY;
   touchStart = null;
   const delta = Math.abs(x) > Math.abs(y) ? x : y;
-  if (Math.abs(delta) > 48) step(Math.sign(delta));
+  if (Math.abs(delta) > 48 && !workProcess.allowsNativeScroll(delta)) step(Math.sign(delta));
 });
 document.addEventListener('keydown', event => {
   const directions = {ArrowDown:1, ArrowRight:1, PageDown:1, ArrowUp:-1, ArrowLeft:-1, PageUp:-1};
   if (!(event.key in directions) || event.altKey || event.metaKey || event.ctrlKey) return;
+  if (workProcess.allowsNativeScroll(directions[event.key])) {
+    event.preventDefault();
+    document.querySelector('.workflow').scrollBy({top: directions[event.key] * (event.key.startsWith('Page') ? innerHeight * .85 : 72)});
+    return;
+  }
   event.preventDefault();
   if (!event.repeat) step(directions[event.key]);
 });
