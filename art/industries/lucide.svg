@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg">
 <!-- Industry icons: SF Symbols glyph exports from https://github.com/brendanballon/sfsymbols-svg . Original contours retained; viewBox and color adapted. Legacy file path and IDs are retained for existing HTML/JS references. Apple SF Symbols are subject to Apple's license; the Lucide license file does not apply to these glyphs. -->
-<symbol id="wallet-cards" viewBox="-29.67938 0.86066 131.11656 131.11656">
+<symbol id="wallet-cards" viewBox="3.18699 -4.98781 72.45219 72.45219">
 <!-- SF Symbol: creditcard -->
 <g fill-rule='nonzero' transform='scale(1,-1) translate(0,-62.4765625)'>
 <path fill='#21c74a' stroke='#21c74a' fill-opacity='1.0' stroke-width='1.0' d='
@@ -52,7 +52,7 @@
 ' />
 </g>
 </symbol>
-<symbol id="panels-top-left" viewBox="-36.87449 1.93703 145.91500 145.91500">
+<symbol id="panels-top-left" viewBox="3.16250 -1.44590 72.90938 72.90938">
 <!-- SF Symbol: rectangle.split.2x1 -->
 <g fill-rule='nonzero' transform='scale(1,-1) translate(0,-70.017578125)'>
 <path fill='#21c74a' stroke='#21c74a' fill-opacity='1.0' stroke-width='1.0' d='
@@ -91,7 +91,7 @@
 ' />
 </g>
 </symbol>
-<symbol id="shopping-bag" viewBox="-53.99152 3.24285 163.64906 163.64906">
+<symbol id="shopping-bag" viewBox="0.54312 8.70719 61.64813 61.64813">
 <!-- SF Symbol: bag -->
 <g fill-rule='nonzero' transform='scale(1,-1) translate(0,-79.0625)'>
 <path fill='#21c74a' stroke='#21c74a' fill-opacity='1.0' stroke-width='1.0' d='
@@ -140,7 +140,7 @@
 ' />
 </g>
 </symbol>
-<symbol id="gamepad-2" viewBox="-27.97695 1.69297 142.45000 142.45000">
+<symbol id="gamepad-2" viewBox="2.30270 -10.35160 88.95906 88.95906">
 <!-- SF Symbol: gamecontroller -->
 <g fill-rule='nonzero' transform='scale(1,-1) translate(0,-68.255859375)'>
 <path fill='#21c74a' stroke='#21c74a' fill-opacity='1.0' stroke-width='1.0' d='
@@ -273,7 +273,7 @@
 ' />
 </g>
 </symbol>
-<symbol id="car-front" viewBox="-37.70379 2.07453 147.35875 147.35875">
+<symbol id="car-front" viewBox="3.17539 -0.94961 72.66875 72.66875">
 <!-- SF Symbol: car -->
 <g fill-rule='nonzero' transform='scale(1,-1) translate(0,-70.76953125)'>
 <path fill='#21c74a' stroke='#21c74a' fill-opacity='1.0' stroke-width='1.0' d='
@@ -437,7 +437,7 @@
 ' />
 </g>
 </symbol>
-<symbol id="megaphone" viewBox="-53.97949 4.12500 175.65625 175.65625">
+<symbol id="megaphone" viewBox="3.43062 8.64059 67.90438 67.90438">
 <!-- SF Symbol: megaphone -->
 <g fill-rule='nonzero' transform='scale(1,-1) translate(0,-85.185546875)'>
 <path fill='#21c74a' stroke='#21c74a' fill-opacity='1.0' stroke-width='1.0' d='
@@ -526,7 +526,7 @@
 ' />
 </g>
 </symbol>
-<symbol id="utensils" viewBox="-73.56336 4.19934 191.51344 191.51344">
+<symbol id="utensils" viewBox="-10.04824 10.63047 71.46563 71.46563">
 <!-- SF Symbol: fork.knife -->
 <g fill-rule='nonzero' transform='scale(1,-1) translate(0,-92.7265625)'>
 <path fill='#21c74a' stroke='#21c74a' fill-opacity='1.0' stroke-width='1.0' d='
@@ -598,7 +598,7 @@
 ' />
 </g>
 </symbol>
-<symbol id="graduation-cap" viewBox="-72.08953 11.23762 226.16344 226.16344">
+<symbol id="graduation-cap" viewBox="2.57340 14.36832 83.90594 83.90594">
 <!-- SF Symbol: graduationcap -->
 <g fill-rule='nonzero' transform='scale(1,-1) translate(0,-112.642578125)'>
 <path fill='#21c74a' stroke='#21c74a' fill-opacity='1.0' stroke-width='1.0' d='
@@ -706,7 +706,7 @@
 ' />
 </g>
 </symbol>
-<symbol id="heart" viewBox="-42.70535 2.44406 146.87750 146.87750">
+<symbol id="heart" viewBox="3.80445 4.90016 60.92625 60.92625">
 <!-- SF Symbol: heart -->
 <g fill-rule='nonzero' transform='scale(1,-1) translate(0,-70.7265625)'>
 <path fill='#21c74a' stroke='#21c74a' fill-opacity='1.0' stroke-width='1.0' d='
@@ -769,7 +769,7 @@
 ' />
 </g>
 </symbol>
-<symbol id="luggage" viewBox="-89.67664 7.78723 228.81031 228.81031">
+<symbol id="luggage" viewBox="-12.10215 15.72012 80.72969 80.72969">
 <!-- SF Symbol: suitcase.rolling -->
 <g fill-rule='nonzero' transform='scale(1,-1) translate(0,-112.169921875)'>
 <path fill='#21c74a' stroke='#21c74a' fill-opacity='1.0' stroke-width='1.0' d='
@@ -847,7 +847,7 @@
 ' />
 </g>
 </symbol>
-<symbol id="house" viewBox="-50.95836 3.98793 173.80344 173.80344">
+<symbol id="house" viewBox="3.17926 5.82184 72.59656 72.59656">
 <!-- SF Symbol: house -->
 <g fill-rule='nonzero' transform='scale(1,-1) translate(0,-84.240234375)'>
 <path fill='#21c74a' stroke='#21c74a' fill-opacity='1.0' stroke-width='1.0' d='
@@ -911,7 +911,7 @@
 ' />
 </g>
 </symbol>
-<symbol id="heart-pulse" viewBox="-44.16844 1.93703 145.91500 145.91500">
+<symbol id="heart-pulse" viewBox="4.03777 6.72332 56.57094 56.57094">
 <!-- SF Symbol: heart.text.square -->
 <g fill-rule='nonzero' transform='scale(1,-1) translate(0,-70.017578125)'>
 <path fill='#21c74a' stroke='#21c74a' fill-opacity='1.0' stroke-width='1.0' d='
@@ -989,7 +989,7 @@
 ' />
 </g>
 </symbol>
-<symbol id="scale" viewBox="-54.46332 4.19977 176.66688 176.66688">
+<symbol id="scale" viewBox="3.42805 8.87434 67.95250 67.95250">
 <!-- SF Symbol: building.columns -->
 <g fill-rule='nonzero' transform='scale(1,-1) translate(0,-85.701171875)'>
 <path fill='#21c74a' stroke='#21c74a' fill-opacity='1.0' stroke-width='1.0' d='
@@ -1153,7 +1153,7 @@
 ' />
 </g>
 </symbol>
-<symbol id="users-round" viewBox="-31.70707 2.03414 147.31063 147.31063">
+<symbol id="users-round" viewBox="2.45867 -7.66047 86.04750 86.04750">
 <!-- SF Symbol: person.2 -->
 <g fill-rule='nonzero' transform='scale(1,-1) translate(0,-70.7265625)'>
 <path fill='#21c74a' stroke='#21c74a' fill-opacity='1.0' stroke-width='1.0' d='
@@ -1279,7 +1279,7 @@
 ' />
 </g>
 </symbol>
-<symbol id="factory" viewBox="-69.24758 5.79734 198.17875 198.17875">
+<symbol id="factory" viewBox="-2.38090 12.58297 71.51375 71.51375">
 <!-- SF Symbol: building.2 -->
 <g fill-rule='nonzero' transform='scale(1,-1) translate(0,-96.6796875)'>
 <path fill='#21c74a' stroke='#21c74a' fill-opacity='1.0' stroke-width='1.0' d='
@@ -1420,7 +1420,7 @@
 ' />
 </g>
 </symbol>
-<symbol id="dumbbell" viewBox="-15.26465 -1.13867 104.67188 104.67188">
+<symbol id="dumbbell" viewBox="3.04391 -13.08012 75.12313 75.12313">
 <!-- SF Symbol: dumbbell -->
 <g fill-rule='nonzero' transform='scale(1,-1) translate(0,-48.962890625)'>
 <path fill='#21c74a' stroke='#21c74a' fill-opacity='1.0' stroke-width='1.0' d='

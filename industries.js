@@ -31,7 +31,7 @@
     selected = active;
     const [id, title, total, symbol] = industryCatalog[active];
     count.textContent = total;
-    icon.setAttribute('href', './art/industries/lucide.svg#' + symbol);
+    icon.setAttribute('href', './art/industries/lucide.svg?v=2#' + symbol);
     link.href = './projects/?industry=' + id;
     link.setAttribute('aria-label', 'Показать проекты: ' + title + ', ' + total + ' карточек в каталоге');
   }

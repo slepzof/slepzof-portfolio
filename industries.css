@@ -50,6 +50,7 @@
 .industry-metric { display: flex; align-items: center; gap: 10px; }
 .industry-metric svg {
   flex: none;
+  display: block;
   width: 64px;
   height: 64px;
   fill: none;
