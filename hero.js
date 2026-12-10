@@ -305,10 +305,6 @@ hero.addEventListener('touchend', event => {
   if (Math.abs(delta) > 48) step(Math.sign(delta));
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && skillsDeck.isOpen()) {
-    skillsDeck.close();
-    return;
-  }
   const directions = {ArrowDown:1, ArrowRight:1, PageDown:1, ArrowUp:-1, ArrowLeft:-1, PageUp:-1};
   if (!(event.key in directions) || event.altKey || event.metaKey || event.ctrlKey) return;
   event.preventDefault();

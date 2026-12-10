@@ -14,24 +14,26 @@ const skillsDeck = (() => {
   const ring = section.querySelector('.beyond-ring');
   const status = section.querySelector('.beyond-status');
   const entry = hero.querySelector('.skills-entry');
-  const hiddenLayers = hero.querySelectorAll('.art, .copy, .ribbon, .progress, .cta-decor');
+  const hiddenLayers = hero.querySelectorAll('.art, .copy, .ribbon, .progress, .cta-decor, .skills-entry');
   const number = value => String(value).padStart(2, '0');
   const cycle = value => ((value % skills.length) + skills.length) % skills.length;
-  const angle = 360 / skills.length;
+  const slots = skills.length * 2;
+  const angle = 360 / slots;
+  const slot = value => ((value % slots) + slots) % slots;
   let position = 0;
   let nextInputAt = 0;
 
-  const cards = skills.map(([asset, title, description, points], index) => {
+  const cards = [...skills, ...skills].map(([asset, title, description, points], index) => {
     const card = document.createElement('article');
     card.className = 'beyond-card';
     card.style.setProperty('--angle', index * angle + 'deg');
-    card.innerHTML = '<img src="./art/beyond/' + asset + '.webp" width="824" height="1076" alt="" loading="lazy">' +
-      '<span class="beyond-number">' + number(index + 1) + '/' + number(skills.length) + '</span>' +
+    card.innerHTML = '<img src="./art/beyond/' + asset + '.webp" width="824" height="1076" alt="" decoding="async">' +
+      '<span class="beyond-number">' + number(cycle(index) + 1) + '/' + number(skills.length) + '</span>' +
       '<div class="beyond-copy"><h3>' + title + '</h3><p>' + description + '</p><ul>' +
       points.map(point => '<li><img src="./art/beyond/plus.svg" alt="">' + point + '</li>').join('') + '</ul></div>';
     card.addEventListener('click', () => {
-      let offset = cycle(index - position);
-      if (offset > skills.length / 2) offset -= skills.length;
+      let offset = slot(index - position);
+      if (offset > slots / 2) offset -= slots;
       if (offset) step(offset);
     });
     ring.append(card);
@@ -39,13 +41,13 @@ const skillsDeck = (() => {
   });
 
   function render() {
-    const active = cycle(position);
+    const active = slot(position);
     ring.style.setProperty('--turn', -position * angle + 'deg');
     cards.forEach((card, index) => {
       card.setAttribute('aria-hidden', String(index !== active));
       card.dataset.active = String(index === active);
     });
-    status.textContent = number(active + 1) + '/' + number(skills.length) + ' · ' + skills[active][1];
+    status.textContent = number(cycle(active) + 1) + '/' + number(skills.length) + ' · ' + skills[cycle(active)][1];
   }
 
   function step(direction) {
@@ -55,24 +57,30 @@ const skillsDeck = (() => {
     render();
   }
 
-  function open() {
+  async function open() {
+    if (!section.hidden) return;
     section.hidden = false;
-    hero.classList.add('skills-open');
     hiddenLayers.forEach(node => { node.inert = true; });
     render();
+    const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1000;
+    nextInputAt = performance.now() + duration;
+    if (duration) {
+      const options = {duration, easing:'cubic-bezier(.68,.02,.22,1)', fill:'both'};
+      const outgoing = [...hiddenLayers].map(node => node.animate(
+        [{translate:'0 0'}, {translate:'0 -100dvh'}], options));
+      const incoming = section.animate([{translate:'0 100dvh'}, {translate:'0 0'}], options);
+      await incoming.finished;
+      hero.classList.add('skills-open');
+      outgoing.forEach(animation => animation.cancel());
+      incoming.cancel();
+    } else {
+      hero.classList.add('skills-open');
+    }
     section.querySelector('h2').focus({preventScroll:true});
   }
-
-  function close() {
-    section.hidden = true;
-    hero.classList.remove('skills-open');
-    hiddenLayers.forEach(node => { node.inert = false; });
-    entry.focus({preventScroll:true});
-  }
   entry.addEventListener('click', open);
-  section.querySelector('.beyond-back').addEventListener('click', close);
   return {
-    open, close, step,
+    open, step,
     isOpen: () => !section.hidden,
     setAvailable: available => { entry.hidden = !available; },
   };
