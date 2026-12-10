@@ -65,7 +65,8 @@ function frameImage(image, index) {
   let left = 0;
   if (isMobile) {
     const [offset, referenceWidth] = mobileFrames[index];
-    const scale = Math.max(art.clientWidth / 393, (isCtaLayout ? hero.clientHeight * .49 : art.clientHeight) / 420);
+    const sourceHeight = referenceWidth * 540 / 1860;
+    const scale = Math.max(art.clientWidth / 393, (isCtaLayout ? hero.clientHeight * .49 : art.clientHeight) / sourceHeight);
     width = referenceWidth * scale * 1440 / 1860;
     left = offset * scale;
   } else if (!isCtaLayout) {
