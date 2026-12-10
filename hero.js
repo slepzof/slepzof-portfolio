@@ -9,7 +9,7 @@ const scenes = [
   ['vezu-edu', 38, 'ВЕЗУ ЕДУ | FOODTECH | 2023', 'Приложение для|доставки продуктов', 'Как высокая конкуренция стала основой для создания качественного продукта. От проектирования MVP до запуска сервиса, окупившегося за семь недель.', '7k', 'заказов в приложении за 2 недели работы'],
   ['aicors', 38, 'AICOUR | EDTECH | 2026', 'ИИ-платформа|для образования', 'Всего 12 дней на дизайн, разработку и подготовку презентации продукта. Мои принципы организации работы над проектом в условиях жёстких сроков.', '12', 'дней от идеи до презентации'],
   ['bonape', 37, 'BONAPE | EDTECH | 2023', 'От обучения до|своего агентства', 'Как обучение четырёх человек основам frontend-разработки переросло в создание агентства. Полный цикл формирования команды без использования нейросетей.', '24', 'обученных специалиста с нуля до результата'],
-  ['cta', 66, 'СЛЕДУЮЩИЙ ШАГ', 'Что мешает вашему продукту стать <em>лучше?</em>', 'Неважно, на каком этапе вы сейчас. Важно, куда хотите прийти и что мешает вам это сделать.'],
+  ['cta', 66, 'СЛЕДУЮЩИЙ ШАГ', 'Что мешает вашему продукту стать <img class="better-word" src="./art/better.svg" alt="лучше?" width="326" height="133">', 'Неважно, на каком этапе вы сейчас. Важно, куда хотите прийти и что мешает вам это сделать.'],
 ];
 
 const hero = document.querySelector('.hero');
@@ -60,20 +60,23 @@ const art = hero.querySelector('.art');
 function frameImage(image, index) {
   const isMobile = mobile.matches;
   const isFinal = index === scenes.length - 1;
-  const [offset, referenceWidth] = isMobile ? mobileFrames[index] : [0, 1860];
-  const referenceFrame = isMobile ? 393 : 1440;
-  const referenceHeight = isMobile ? 420 : 540;
-  const widthRatio = art.clientWidth / referenceFrame;
-  const scale = isFinal
-    ? widthRatio
-    : Math.max(widthRatio, art.clientHeight / referenceHeight);
-  const width = referenceWidth * scale;
-  const hiddenHeight = isMobile || isFinal ? 0 : Math.max(0, 540 * scale - art.clientHeight);
+  const isCtaLayout = isFinal && hero.classList.contains('final');
+  let width = art.clientWidth;
+  let left = 0;
+  if (isMobile) {
+    const [offset, referenceWidth] = mobileFrames[index];
+    const scale = Math.max(art.clientWidth / 393, (isCtaLayout ? hero.clientHeight * .49 : art.clientHeight) / 420);
+    width = referenceWidth * scale * 1440 / 1860;
+    left = offset * scale;
+  } else if (!isCtaLayout) {
+    width = Math.min(art.clientWidth, art.clientHeight * 1440 / 540);
+    left = (art.clientWidth - width) / 2;
+  }
   Object.assign(image.style, {
-    left: offset * scale + 'px',
-    top: (index === 0 ? 0 : -hiddenHeight * .74) + 'px',
+    left: left + 'px',
+    top: '0',
     width: width + 'px',
-    height: width / 3.1 + 'px',
+    height: width * 540 / 1440 + 'px',
   });
   image.dataset.frame = index;
 }
@@ -132,7 +135,16 @@ function setContent() {
   const isFinal = active === scenes.length - 1;
   hero.dataset.scene = active;
   hero.classList.toggle('final', isFinal);
-  eyebrow.textContent = isFirst ? initial[0] : label.replaceAll(' | ', '  │  ');
+  eyebrow.replaceChildren();
+  for (const [partIndex, part] of (isFirst ? [initial[0]] : label.split(' | ')).entries()) {
+    if (partIndex > 0) {
+      const divider = document.createElement('img');
+      divider.src = './art/divider.svg';
+      divider.alt = '';
+      eyebrow.append(divider, ' ');
+    }
+    eyebrow.append(part + ' ');
+  }
   title.innerHTML = isFirst ? initial[1] : heading.replace('|', '<br>');
   description.textContent = isFirst
     ? (mobile.matches ? 'Соединяю дизайн, продукт, маркетинг и код, чтобы превращать идеи в рабочие продукты, решать реальные задачи бизнеса и создавать условия для его масштабирования.' : initial[2])
@@ -148,7 +160,7 @@ function setContent() {
   setRibbon();
 }
 
-const picture = index => './art/' + scenes[index][0] + '.jpg';
+const picture = index => './art/' + scenes[index][0] + '-1440.webp';
 const ctaDecor = [...hero.querySelectorAll('.cta-decor')];
 let ctaDecorReady;
 function prepareCtaDecor() {

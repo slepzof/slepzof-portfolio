@@ -4,27 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SLEPZOF</title>
-  <link rel="stylesheet" href="./hero.css?v=6">
-  <script src="./hero.js?v=5" defer></script>
+  <link rel="stylesheet" href="./hero.css?v=7">
+  <script src="./hero.js?v=6" defer></script>
 </head>
 <body>
-  <svg class="brush-definitions" aria-hidden="true" width="0" height="0">
-    <defs>
-      <filter id="dry-brush" x="-14%" y="-35%" width="128%" height="170%">
-        <feTurbulence type="fractalNoise" baseFrequency=".70 .42" numOctaves="2" seed="12" result="grain"/>
-        <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="edge"/>
-        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  7 0 0 0 -2.35" result="bristles"/>
-        <feComposite in="edge" in2="bristles" operator="in" result="rough"/>
-        <feMorphology in="SourceGraphic" operator="erode" radius=".65" result="solidCore"/>
-        <feMerge><feMergeNode in="rough"/><feMergeNode in="solidCore"/></feMerge>
-      </filter>
-    </defs>
-  </svg>
   <main class="hero">
     <img class="cta-decor cta-decor-left" data-src="./art/cta-left.webp" alt="">
     <img class="cta-decor cta-decor-right" data-src="./art/cta-right.webp" alt="">
     <div class="art" aria-hidden="true">
-      <img src="./art/main.jpg" alt="" fetchpriority="high">
+      <img src="./art/main-1440.webp" alt="" fetchpriority="high">
       <img alt="">
     </div>
     <header class="header">
