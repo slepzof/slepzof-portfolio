@@ -20,6 +20,7 @@ const eyebrow = copy.querySelector('.eyebrow');
 const primary = copy.querySelector('.primary');
 const secondary = copy.querySelector('.secondary');
 const initial = [eyebrow.textContent, title.innerHTML, description.textContent];
+const mobileIntro = 'Соединяю дизайн, продукт, маркетинг и код, чтобы превращать идеи в рабочие продукты, решать реальные задачи бизнеса и создавать условия для его масштабирования.';
 const ribbon = hero.querySelector('.ribbon');
 const track = ribbon.querySelector('.track');
 const progress = hero.querySelector('.progress');
@@ -164,7 +165,7 @@ function setContent() {
   }
   title.innerHTML = isFirst ? initial[1] : heading.replace('|', '<br>');
   description.textContent = isFirst
-    ? (mobile.matches ? 'Соединяю дизайн, продукт, маркетинг и код, чтобы превращать идеи в рабочие продукты, решать реальные задачи бизнеса и создавать условия для его масштабирования.' : initial[2])
+    ? (mobile.matches ? mobileIntro : initial[2])
     : body;
   primary.textContent = isFinal ? 'Обсудить проект' : isFirst ? (mobile.matches ? 'Связаться' : 'Смотреть кейсы') : 'Открыть кейс';
   primary.href = isFinal || (isFirst && mobile.matches) ? './contact/' : isFirst ? './projects/' : './cases/' + scenes[active][0] + '/';
@@ -176,6 +177,52 @@ function setContent() {
   progress.setAttribute('aria-valuenow', Math.round(percent));
   setRibbon();
 }
+
+function reserveCopyGeometry() {
+  const headingSlot = copy.querySelector('.copy-heading');
+  const descriptionSlot = copy.querySelector('.description-slot');
+  function hiddenMeasure(tag) {
+    const node = document.createElement(tag);
+    node.className = 'copy-measure';
+    node.setAttribute('aria-hidden', 'true');
+    node.inert = true;
+    return node;
+  }
+  function measureHeading(label, heading) {
+    const node = hiddenMeasure('div');
+    const subtitle = document.createElement('p');
+    subtitle.className = 'eyebrow';
+    label.split(' | ').forEach((part, index) => {
+      if (index) {
+        const divider = document.createElement('img');
+        divider.src = './art/divider.svg';
+        divider.alt = '';
+        subtitle.append(divider, ' ');
+      }
+      subtitle.append(part + ' ');
+    });
+    const text = document.createElement('div');
+    text.className = 'measure-heading';
+    text.innerHTML = heading.replace('|', '<br>');
+    node.append(subtitle, text);
+    headingSlot.append(node);
+  }
+  function measureDescription(text, breakpoint) {
+    const node = hiddenMeasure('p');
+    node.classList.add('description');
+    node.textContent = text;
+    if (breakpoint) node.setAttribute('data-' + breakpoint + '-only', '');
+    descriptionSlot.append(node);
+  }
+  measureHeading(initial[0], initial[1]);
+  measureDescription(initial[2], 'desktop');
+  measureDescription(mobileIntro, 'mobile');
+  for (const [, , label, heading, body] of scenes.slice(1, -1)) {
+    measureHeading(label, heading);
+    measureDescription(body);
+  }
+}
+reserveCopyGeometry();
 
 const picture = index => './art/' + scenes[index][0] + '-full.webp';
 const ctaDecor = [...hero.querySelectorAll('.cta-decor')];
