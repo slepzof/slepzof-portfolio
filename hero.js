@@ -39,7 +39,7 @@ const overview = [
 const projectMetrics = scenes.slice(1, -1).map(scene => scene.slice(5));
 // The wide originals include artwork beyond the resting viewport.
 // These approximate distances align landmarks at each shared edge.
-const cityDistances = [1300, 1060, 1160, 1110, 1250, 1230, 1120, 900, 1080, 860];
+const cityDistances = [1300, 1075, 1160, 1110, 1250, 1230, 1120, 900, 1080, 860];
 const mobileFrames = [
   [-149.46, 1342.92], [-80.64, 1303.27], [-120, 1302],
   [-116.46, 1342.92], [-73.64, 1303.27], [-22.57, 1359.75],
@@ -68,35 +68,27 @@ const art = hero.querySelector('.art');
 function frameImage(image, index) {
   const isMobile = mobile.matches;
   const normalHeight = hero.classList.contains('final') ? hero.clientHeight * (isMobile ? .49 : .6) : art.clientHeight;
-  let scale = Math.max(art.clientWidth / 1440, normalHeight / 600);
+  const scale = isMobile
+    ? Math.max(art.clientWidth / 1860, normalHeight / 600)
+    : Math.max(art.clientWidth / 1860, normalHeight / 600,
+        Math.min(art.clientWidth / 1440, normalHeight / 540));
   let left = 0;
   if (isMobile) {
     const [offset, referenceWidth] = mobileFrames[index];
-    const ratio = Math.max(art.clientWidth / 393, normalHeight / (referenceWidth * 600 / 1860));
-    scale = referenceWidth * ratio / 1860;
-    left = offset * ratio;
-  }
-  const subject = focalBounds[index];
-  let verticalScale = scale;
-  let top = 0;
-  if (subject) {
-    const [x0, y0, x1, y1] = subject;
-    if (isMobile) {
-      scale = Math.min(scale, (art.clientWidth - 12) / (x1 - x0));
-      left = Math.max(art.clientWidth - 1860 * scale, 6 - x0 * scale,
-        Math.min(left, 0, art.clientWidth - 6 - x1 * scale));
+    left = offset * scale * 1860 / referenceWidth;
+    const subject = focalBounds[index];
+    if (subject) {
+      const [x0, , x1] = subject;
+      left = Math.max(6 - x0 * scale, Math.min(left, art.clientWidth - 6 - x1 * scale));
     }
-    verticalScale = Math.max(normalHeight / 600, Math.min(scale, normalHeight / (y1 - y0 + 18)));
-    const lower = Math.max(normalHeight - 600 * verticalScale, 8 - y0 * verticalScale);
-    const upper = Math.min(0, normalHeight - 8 - y1 * verticalScale);
-    top = Math.min(0, Math.max(lower, upper));
+    left = Math.max(art.clientWidth - 1860 * scale, Math.min(0, left));
   }
   const width = 1860 * scale;
   Object.assign(image.style, {
     left: left + 'px',
-    top: top + 'px',
+    top: '0',
     width: width + 'px',
-    height: 600 * verticalScale + 'px',
+    height: 600 * scale + 'px',
   });
   image.dataset.frame = index;
 }
@@ -216,7 +208,7 @@ async function step(direction) {
     const leftEdge = parseFloat(leftImage.style.left);
     const rightEdge = parseFloat(rightImage.style.left);
     const leftWidth = parseFloat(leftImage.style.width);
-    const seam = Math.min(230, art.clientWidth * .32);
+    const seam = Math.min(150, art.clientWidth * .3);
     const stride = cityDistances[Math.min(active, target)] * leftWidth / 1860;
     const distance = leftEdge + Math.min(stride, leftWidth - seam) - rightEdge;
     const offset = px => 'translateX(' + px + 'px)';
