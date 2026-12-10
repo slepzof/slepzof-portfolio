@@ -46,8 +46,14 @@ em {
   filter: url(#dry-brush);
   white-space: nowrap;
 }
-@media (min-width: 761px) {
-  .hero[data-scene="0"] h1 em { font-size: min(88px, 6.12vw, 9.8dvh); }
+.growth-word {
+  width: 3.2em;
+  height: auto;
+  vertical-align: -.44em;
+  margin: -.5em 0 -.03em -.18em;
+}
+@media (max-width: 760px) {
+  .growth-word { width: 2.85em; }
 }
 .actions { margin-top: clamp(14px, 3.3dvh, 36px); display: flex; align-items: center; gap: 4px; }
 .actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 999px; white-space: nowrap; font-weight: 500; }

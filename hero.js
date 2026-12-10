@@ -71,7 +71,7 @@ function frameImage(image, index) {
   const hiddenHeight = isMobile || isFinal ? 0 : Math.max(0, 540 * scale - art.clientHeight);
   Object.assign(image.style, {
     left: offset * scale + 'px',
-    top: -hiddenHeight * .74 + 'px',
+    top: (index === 0 ? 0 : -hiddenHeight * .74) + 'px',
     width: width + 'px',
     height: width / 3.1 + 'px',
   });
