@@ -16,6 +16,10 @@ const scenes=[
 ];
 const root=document.createElement('section');root.id='hero-new';root.setAttribute('aria-label','Hero');root.innerHTML='<div class="hn-scene"><div class="hn-art"><img class="hn-current"><img class="hn-next"></div><div class="hn-copy"><div><div class="hn-kicker"></div><h1></h1></div><div><p class="hn-desc"></p><div class="hn-actions"><a class="hn-primary"></a><a class="hn-secondary"></a></div></div></div><div class="hn-achievements"></div></div><span class="hn-index"></span><div class="hn-progress"><i></i></div>';
 old.parentNode.insertBefore(root,old);old.remove();document.querySelector('#numbers')?.remove();
+// This branch is a dedicated Hero preview: remove every legacy page section.
+const pageMain=root.closest('main');
+if(pageMain){[...pageMain.children].forEach(node=>{if(node!==root)node.remove()})}
+document.querySelectorAll('body > .sx-status-bar, body > header, body > footer, body > aside, body > .sx-home-loader').forEach(node=>node.remove());
 const cur=root.querySelector('.hn-current'),next=root.querySelector('.hn-next'),copy=root.querySelector('.hn-copy'),k=root.querySelector('.hn-kicker'),h=root.querySelector('h1'),d=root.querySelector('.hn-desc'),a=root.querySelector('.hn-primary'),b=root.querySelector('.hn-secondary'),ach=root.querySelector('.hn-achievements'),bar=root.querySelector('.hn-progress i'),idx=root.querySelector('.hn-index');
 let active=0,progress=0,locked=false,auto=0;
 const achievement=['6 лет опыта','264 проекта','24 специалиста','52 сотрудника','160k+ лидов','4,8 оценки','87 сценариев'];
