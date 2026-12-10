@@ -2,7 +2,7 @@
   const section = document.querySelector('.industries');
   const wheel = section.querySelector('.industry-wheel');
   const count = section.querySelector('strong');
-  const icon = section.querySelector('path');
+  const icon = section.querySelector('use');
   const link = section.querySelector('.industry-link');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const initial = industryCatalog.findIndex(([id]) => id === 'edtech');
@@ -29,9 +29,9 @@
     });
     if (active === selected) return;
     selected = active;
-    const [id, title, total, shape] = industryCatalog[active];
+    const [id, title, total, symbol] = industryCatalog[active];
     count.textContent = total;
-    icon.setAttribute('d', shape);
+    icon.setAttribute('href', './art/industries/lucide.svg#' + symbol);
     link.href = './projects/?industry=' + id;
     link.setAttribute('aria-label', 'Показать проекты: ' + title + ', ' + total + ' карточек в каталоге');
   }
