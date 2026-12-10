@@ -50,7 +50,8 @@
 .industry-metric { display: flex; align-items: center; gap: 10px; }
 .industry-metric svg {
   flex: none;
-  width: clamp(38px, 4vw, 56px);
+  width: 64px;
+  height: 64px;
   fill: none;
   stroke: var(--industry-green);
   stroke-width: 1.5;
@@ -89,4 +90,5 @@
   .industry-wheel span { font-size: clamp(22px, 6.3vw, 34px); }
   .industry-details { justify-self: center; min-width: 130px; padding: 16px 0 0; border: 0; border-top: 1px solid #e5e5e5; }
   .industry-metric { justify-content: center; }
+  .industry-metric svg { width: 48px; height: 48px; }
 }
