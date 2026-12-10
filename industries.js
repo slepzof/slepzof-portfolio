@@ -46,7 +46,7 @@
     if (motion.matches) return;
     const start = performance.now();
     const animate = now => {
-      const t = Math.min(1, (now - start) / 9600);
+      const t = Math.min(1, (now - start) / 16000);
       position = initial + length * (t - .18 * Math.sin(2 * Math.PI * t) / (2 * Math.PI));
       render(position);
       if (t < 1) requestAnimationFrame(animate);
