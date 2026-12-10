@@ -26,20 +26,28 @@
 .experience-card { position: relative; flex: 0 0 var(--card-width); width: var(--card-width); height: var(--card-height); border-radius: 24px; overflow: hidden; color: #fff; background: var(--card-color); isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; }
 .experience-card-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
 .experience-card-art.is-missing { display: none; }
-/* Reference: keep the artwork sharp above the copy, progressively blur only
-   the lower region. Both layers share identical crop and proportions. */
+/* PDF: the 400 × 256 lower blur panel starts at y=304 of 560.
+   Clip the blurred copy, not the source art. Preserve the reference edge. */
 .experience-card-art-blur {
   z-index: 0;
-  filter: blur(clamp(8px, calc(var(--card-width) * .035), 14px));
-  -webkit-mask-image: linear-gradient(to bottom, transparent 53%, #000 61%);
-  mask-image: linear-gradient(to bottom, transparent 53%, #000 61%);
+  filter: blur(calc(var(--card-width) * .05));
+  clip-path: inset(54.285714% 0 0);
   pointer-events: none;
 }
+.experience-card::after {
+  content: "";
+  position: absolute;
+  inset: 54.285714% 0 0;
+  background: linear-gradient(180deg, rgb(0 0 0 / .02), rgb(0 0 0 / .13));
+  pointer-events: none;
+  z-index: 0;
+}
 .experience-card-copy, .experience-card-footer { position: relative; z-index: 1; }
-.experience-card-copy { padding: 0 24px 24px; }
+.experience-card-copy { padding: 0 calc(var(--card-width) * .06) calc(var(--card-width) * .035); }
 .experience-role { font-size: clamp(11px, calc(var(--card-width) * .04), 16px); line-height: 1.2; margin-bottom: 6px; opacity: .8; }
-.experience-card h3 { font-size: clamp(17px, calc(var(--card-width) * .07), 28px); letter-spacing: -.025em; font-weight: 600; line-height: 1.12; margin: 0; }
-.experience-card-footer { display: flex; align-items: center; gap: 12px; height: calc(var(--card-height) * .1857); flex: none; padding: 0 24px; background: rgb(0 0 0 / .20); }
+.experience-card h3 { font-size: var(--experience-title-size, calc(var(--card-width) * .07)); letter-spacing: -.025em; font-weight: 600; line-height: calc(var(--card-width) * .08); margin: 0; }
+.experience-title-line { display: block; width: max-content; white-space: nowrap; }
+.experience-card-footer { display: flex; align-items: center; gap: 12px; height: calc(var(--card-height) * .1857); flex: none; padding: 0 calc(var(--card-width) * .06); background: rgb(0 0 0 / .20); }
 .experience-logo-slot { width: min(56px, calc(var(--card-width) * .14)); aspect-ratio: 1; border-radius: 12px; flex: none; background: rgb(255 255 255 / .10); }
 .experience-company { min-width: 0; flex: 1; font-size: clamp(12px, calc(var(--card-width) * .045), 18px); font-weight: 500; }
 .experience-company small { display: block; opacity: .65; margin-top: 3px; font-size: .85em; font-weight: 400; }
@@ -61,8 +69,7 @@
   .experience-all { font-size: 14px; padding: 0; }
   .experience-year { font-size: 32px; gap: 12px; padding: 16px 0; }
   .experience-card { border-radius: 20px; }
-  .experience-card-copy { padding: 0 16px 16px; }
-  .experience-card-footer { padding: 0 16px; gap: 8px; }
+  .experience-card-footer { gap: 8px; }
   .experience-track { padding-block: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .experience * { transition: none; } }
@@ -71,9 +78,6 @@
 .experience-logo-slot { overflow: hidden; display: grid; place-items: center; }
 .experience-logo-slot img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .experience-more { background: rgb(255 255 255 / .22); color: rgb(255 255 255 / .75); font-size: clamp(12px, calc(var(--card-width) * .045), 18px); font-weight: 500; }
-.experience-footer-multiple .experience-logos { width: 100%; justify-content: space-between; gap: 6px; }
-.experience-footer-multiple .experience-logo-slot { width: min(56px, calc((var(--card-width) - 48px - 24px) / 5)); }
-.experience-card-copy { background: linear-gradient(0deg, rgb(0 0 0 / .08), transparent); }
-@media (max-width: 760px) {
-  .experience-footer-multiple .experience-logo-slot { width: min(56px, calc((var(--card-width) - 32px - 24px) / 5)); }
-}
+.experience-footer-multiple .experience-logos { width: 100%; justify-content: flex-start; gap: calc(var(--card-width) * .045); }
+.experience-footer-multiple .experience-logo-slot { width: calc(var(--card-width) * .14); }
+.experience-social-logo { background: transparent; border-radius: 0; overflow: visible; }

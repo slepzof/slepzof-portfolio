@@ -322,6 +322,7 @@ const experienceDeck = (() => {
   wordArt.height = 64;
   wordArt.addEventListener('load', () => { word.replaceChildren(wordArt); });
   wordArt.src = './art/experience/teams.svg';
+  const titleLines = {"0":["1 млн. рублей на создание","своего продукта"],"1":["Игровая экономика в","мире Волка с Wall Street"],"2":["Как обучить 24 человека","на разные сферы без ИИ"],"3":["Сложный маркетплейс.","И всего один дизайнер"],"4":["Создание и развитие","первых продуктов"],"5":["Создание агентства по","разработке и дизайну"],"6":["Одна экосистема для","клиентов и водителей"],"7":["Цифровой маркетинг для","промышленного бизнеса"],"8":["Собственная рекламная сеть","из 31 канала в Telegram"],"9":["От веб-дизайна к","продуктовой работе"],"10":["Развитие собственных","каналов и группы в ВК"],"11":["Как превратить идею в","рабочую RPG за 6 дней?"],"12":["Четыре 18+ приложения,","которые принесли $60k"],"13":["Как трейдинг стал новой","спортивной дисциплиной"],"14":["Торговый терминал, ЛК,","платежи и 465 состояний"],"15":["От платёжных систем","до игровых продуктов"],"16":["Автоматизация продаж в","автомобильной тематике"],"17":["27 проектов с аудиторией","до 841k пользователей"]};
   const groups = [];
   let previous;
   let currentGroup;
@@ -358,7 +359,13 @@ const experienceDeck = (() => {
     caption.className = 'experience-role';
     caption.textContent = role;
     const heading = document.createElement('h3');
-    heading.textContent = title;
+    heading.setAttribute('aria-label', title);
+    for (const line of titleLines[image]) {
+      const row = document.createElement('span');
+      row.className = 'experience-title-line';
+      row.textContent = line;
+      heading.append(row);
+    }
     copy.append(caption, heading);
     const footer = document.createElement('div');
     footer.className = 'experience-card-footer';
@@ -369,6 +376,7 @@ const experienceDeck = (() => {
     for (const id of asset.icons) {
       const slot = document.createElement('span');
       slot.className = 'experience-logo-slot';
+      if (image === 10) slot.classList.add('experience-social-logo');
       const logo = document.createElement('img');
       logo.alt = '';
       logo.loading = 'lazy';
@@ -431,7 +439,24 @@ const experienceDeck = (() => {
     });
   }
   viewport.addEventListener('scroll', updateYear, {passive:true});
-  new ResizeObserver(updateYear).observe(viewport);
+  // Match the exact two-line breaks in the reference. If a platform font
+  // is wider than SF Pro, fit all headings to one shared size, not per-card.
+  function fitTitles() {
+    const headings = [...track.querySelectorAll('.experience-card h3')];
+    if (!headings[0]?.clientWidth) return;
+    section.style.removeProperty('--experience-title-size');
+    const base = parseFloat(getComputedStyle(headings[0]).fontSize);
+    let factor = 1;
+    for (const heading of headings) {
+      for (const line of heading.children) {
+        const width = line.getBoundingClientRect().width;
+        if (width > heading.clientWidth) factor = Math.min(factor, heading.clientWidth / width);
+      }
+    }
+    if (factor < 1) section.style.setProperty('--experience-title-size', (base * factor * .99).toFixed(2) + 'px');
+  }
+  new ResizeObserver(() => { updateYear(); fitTitles(); }).observe(viewport);
+  document.fonts?.ready.then(fitTitles);
   function open(value) {
     opened = value;
     section.inert = !value;
@@ -439,7 +464,7 @@ const experienceDeck = (() => {
     enteredAt = performance.now();
     edgeAt = 0;
     touch = null;
-    if (value) updateYear();
+    if (value) { updateYear(); fitTitles(); }
   }
   function scroll(delta, allowExit = true) {
     if (!opened || !delta || performance.now() - enteredAt < 200) return false;
