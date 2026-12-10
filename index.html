@@ -7,7 +7,9 @@
   <link rel="stylesheet" href="./hero.css?v=10">
   <link rel="stylesheet" href="./beyond.css?v=3">
   <script src="./beyond.js?v=4" defer></script>
-  <script src="./hero.js?v=14" defer></script>
+  <link rel="stylesheet" href="./process.css?v=1">
+  <script src="./process.js?v=1" defer></script>
+  <script src="./hero.js?v=15" defer></script>
 </head>
 <body>
   <main class="hero">
@@ -46,6 +48,23 @@
       </div>
       <div class="beyond-stage" role="region" aria-label="Карусель навыков">
         <div class="beyond-ring"></div>
+      </div>
+      <p class="beyond-status" aria-live="polite"></p>
+    </section>
+    <section class="workflow" aria-labelledby="workflow-title" hidden>
+      <div class="workflow-heading">
+        <p>Процесс работы</p>
+        <h2 id="workflow-title">Превращаю сложное<br> в <img src="./art/process/clear.svg" alt="понятную" width="281" height="75"> систему</h2>
+      </div>
+      <ol class="workflow-steps"></ol>
+      <div class="workflow-cta" inert>
+        <img class="workflow-cta-left" src="./art/process/cta-left.webp" alt="">
+        <img class="workflow-cta-right" src="./art/process/cta-right.webp" alt="">
+        <div class="workflow-cta-copy">
+          <h2>Возможно, вы начали<br class="workflow-desktop-break"> решать не ту <img src="./art/process/problem.svg" alt="проблему?"></h2>
+          <p>Прежде чем инвестировать в очередное решение, разберёмся, что действительно нужно вашему бизнесу.</p>
+          <a href="./contact/">Обсудить проект</a>
+        </div>
       </div>
       <p class="beyond-status" aria-live="polite"></p>
     </section>

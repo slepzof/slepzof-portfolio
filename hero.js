@@ -194,6 +194,10 @@ function warmNext() {
 }
 
 async function step(direction) {
+  if (workProcess.isOpen()) {
+    workProcess.step(direction);
+    return;
+  }
   if (skillsDeck.isOpen()) {
     skillsDeck.step(direction);
     return;
