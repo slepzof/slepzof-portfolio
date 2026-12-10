@@ -35,7 +35,20 @@ p, h1 { margin: 0; }
 }
 .eyebrow, .description { font-size: clamp(16px, 1.4vw, 24px); }
 h1 { margin-top: 4px; font-size: clamp(32px, min(3.9vw, 6.3dvh), 76px); font-weight: 550; line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
-em { display: inline-block; color: transparent; -webkit-text-stroke: .05em #19c34a; font: normal 1.24em/.01 "Great Vibes", cursive; filter: url(#dry-brush); white-space: nowrap; }
+em {
+  display: inline-block;
+  color: transparent;
+  -webkit-text-stroke: .06818em #21c74a;
+  font: normal 400 1.24em/.72727 "Great Vibes", cursive;
+  font-feature-settings: "ss01" 1;
+  letter-spacing: 0;
+  margin-block: -.35em;
+  filter: url(#dry-brush);
+  white-space: nowrap;
+}
+@media (min-width: 761px) {
+  .hero[data-scene="0"] h1 em { font-size: min(88px, 6.12vw, 9.8dvh); }
+}
 .actions { margin-top: clamp(14px, 3.3dvh, 36px); display: flex; align-items: center; gap: 4px; }
 .actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 999px; white-space: nowrap; font-weight: 500; }
 .primary { background: #f5f5f5; }
