@@ -1,4 +1,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+/* Hero-only preview: keep the new scene self-contained while it is being reviewed. */
+body > .sx-status-bar,
+body > header,
+body > footer,
+body > aside,
+body > .sx-home-loader,
+main > section:not(#hero-new) {
+  display: none !important;
+}
+
+body,
+main {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #050505 !important;
+}
 :root{--hero-green:#20c85a;--hero-ink:#111;--hero-bg:#fff}
 #hero-new{position:relative;background:var(--hero-bg);color:var(--hero-ink);height:100svh;min-height:680px;overflow:hidden}
 #hero-new .hn-scene{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,58%) minmax(0,30%) 12%;opacity:0;transform:translateY(-28px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1)}
