@@ -4,6 +4,7 @@ const workProcess = (() => {
   const list = section.querySelector('.workflow-steps');
   const cta = section.querySelector('.workflow-cta');
   const industries = section.querySelector('.industries');
+  const experience = section.querySelector('.experience');
   const status = section.querySelector('[aria-live]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const skills = {
@@ -44,12 +45,13 @@ const workProcess = (() => {
   const ctaStart = () => Math.max(0, industries.offsetTop - section.clientHeight);
 
   function allowsNativeScroll(direction) {
-    return !section.hidden && !busy && industriesReached &&
-      (direction >= 0 || section.scrollTop > ctaStart() + 2);
+    return !section.hidden && !busy && industriesReached && !experienceDeck.isOpen() &&
+      (direction > 0 ? section.scrollTop < industries.offsetTop - 2 : section.scrollTop > ctaStart() + 2);
   }
 
   section.addEventListener('scroll', () => {
-    if (!busy && industriesReached && section.scrollTop <= ctaStart() + 1) {
+    if (!busy && !experienceDeck.isOpen() && industriesReached && section.scrollTop > industries.offsetTop) section.scrollTop = industries.offsetTop;
+    if (!busy && !experienceDeck.isOpen() && industriesReached && section.scrollTop <= ctaStart() + 1) {
       industriesReached = false;
       section.classList.remove('workflow-free');
       section.scrollTop = ctaStart();
@@ -67,6 +69,7 @@ const workProcess = (() => {
     cta.inert = !finished;
     industries.inert = !finished;
     if (!finished) {
+      experienceDeck.open(false);
       industriesReached = false;
       section.classList.remove('workflow-free');
     }
@@ -138,8 +141,22 @@ const workProcess = (() => {
     frame = requestAnimationFrame(animate);
   }
 
+  function leaveExperience() {
+    if (busy || !experienceDeck.isOpen()) return;
+    experienceDeck.open(false);
+    scrollToPosition(industries.offsetTop, 650, () => { section.classList.add('workflow-free'); });
+  }
+  function enterExperience() {
+    if (busy || experienceDeck.isOpen()) return;
+    scrollToPosition(experience.offsetTop, 650, () => { experienceDeck.open(true); });
+  }
   function step(direction) {
     if (busy) return;
+    if (experienceDeck.isOpen()) {
+      if (experienceDeck.scroll(direction * 180)) leaveExperience();
+      return;
+    }
+    if (industriesReached && direction > 0 && section.scrollTop >= industries.offsetTop - 2) { enterExperience(); return; }
     const target = position + direction;
     if (target < 0) {
       moveSection(false);
@@ -185,7 +202,7 @@ const workProcess = (() => {
     busy = false;
   }
 
-  function snapshot() { return {open: !section.hidden, position, industriesReached, scrollTop: section.scrollTop}; }
+  function snapshot() { return {open: !section.hidden, position, industriesReached, scrollTop: section.scrollTop, experience:experienceDeck.snapshot()}; }
 
   function restore(state) {
     settle();
@@ -195,13 +212,14 @@ const workProcess = (() => {
     beyond.inert = opened;
     industriesReached = opened && position === rows.length && Boolean(state.industriesReached);
     section.classList.toggle('workflow-free', industriesReached);
+    experienceDeck.restore(opened && industriesReached ? state.experience : null);
     if (opened) {
       render();
-      section.scrollTop = Math.max(0, Number(state.scrollTop) || 0);
+      section.scrollTop = experienceDeck.isOpen() ? experience.offsetTop : Math.max(0, Number(state.scrollTop) || 0);
     }
   }
 
   beyond.addEventListener('beyond:advance', () => moveSection(true));
   window.addEventListener('resize', () => { if (!section.hidden) render(); });
-  return {isOpen: () => !section.hidden, step, allowsNativeScroll, snapshot, restore, settle};
+  return {isOpen: () => !section.hidden, step, allowsNativeScroll, snapshot, restore, settle, leaveExperience, experienceReady:()=>!busy && experienceDeck.isOpen()};
 })();
