@@ -24,6 +24,8 @@
   <script src="./pricing.js?v=1" defer></script>
   <link rel="stylesheet" href="./faq.css?v=2">
   <script src="./faq.js?v=1" defer></script>
+  <link rel="stylesheet" href="./footer.css?v=1">
+  <script src="./footer.js?v=1" defer></script>
 </head>
 <body>
   <main class="hero">
@@ -46,7 +48,7 @@
         <a href="./projects/">Проекты</a><a href="./blog/">Блог</a><a href="./contact/">Связаться</a>
       </details>
     </header>
-    <section class="copy" aria-live="polite">
+    <section class="copy" id="footer-home" aria-live="polite">
       <div class="copy-heading"><div class="copy-heading-content"><p class="eyebrow">Bodie Slepzof · Product Designer &amp; Builder</p>
         <h1>Проектирую для <img class="growth-word" src="./art/rosta.svg" alt="роста" width="180" height="70"><br> бизнеса, а не кейсов</h1></div></div>
       <div class="copy-details"><div class="description-slot"><p class="description">Соединяю дизайн, продукт, маркетинг и код, чтобы запускать проекты, которые решают задачи бизнеса и приносят измеримый результат.</p></div>
@@ -56,7 +58,7 @@
     <div class="ribbon" aria-label="Достижения"><div class="track"></div></div>
     <div class="progress" role="progressbar" aria-label="Прогресс по городу" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
     <button class="skills-entry" type="button" hidden>Далее: навыки <span aria-hidden="true">⌄</span></button>
-    <section class="beyond" aria-labelledby="skills-title" tabindex="-1" hidden>
+    <section class="beyond" id="footer-skills" aria-labelledby="skills-title" tabindex="-1" hidden>
       <div class="beyond-heading">
         <p>Продуктовая экспертиза</p>
         <h2 id="skills-title">Навыки, которые<br><img src="./art/beyond/create.svg" width="238" height="75" alt="создают"> продукты</h2>
@@ -66,7 +68,7 @@
       </div>
       <p class="beyond-status" aria-live="polite"></p>
     </section>
-    <section class="workflow" aria-labelledby="workflow-title" hidden>
+    <section class="workflow" id="footer-workflow" aria-labelledby="workflow-title" hidden>
       <div class="workflow-heading">
         <p>Процесс работы</p>
         <h2 id="workflow-title">Превращаю сложное<br> в <img src="./art/process/clear.svg" alt="понятную" width="281" height="75"> систему</h2>
@@ -83,7 +85,7 @@
           <a href="./contact/">Обсудить проект</a>
         </div>
       </div>
-      <section class="industries" aria-labelledby="industries-title">
+      <section class="industries" id="footer-industries" aria-labelledby="industries-title">
         <h2 id="industries-title">Мой опыт в разных сферах</h2>
         <div class="industry-wheel" aria-hidden="true"></div>
         <div class="industry-details">
@@ -91,14 +93,14 @@
           <a class="industry-link" href="./projects/">показать проекты <span aria-hidden="true">›</span></a>
         </div>
       </section>
-      <section class="experience" aria-labelledby="experience-title" inert>
+      <section class="experience" id="footer-experience" aria-labelledby="experience-title" inert>
         <div class="experience-heading">
           <div><p>Опыт работы</p><h2 id="experience-title">Компании и <span class="experience-word" aria-label="команды">команды</span></h2></div>
           <a class="experience-all" href="./projects/">Все 140 проектов ↗</a>
         </div>
         <div class="experience-viewport" role="region" aria-label="Опыт работы по годам" tabindex="0"><div class="experience-track"></div></div>
       </section>
-      <section class="outcomes" aria-labelledby="outcomes-title" inert>
+      <section class="outcomes" id="footer-results" aria-labelledby="outcomes-title" inert>
         <div class="outcomes-results">
           <h2 id="outcomes-title"><span class="outcomes-title-text">О качестве моей работы можно спорить<br> вечно, </span><img src="./art/outcomes/reverse.svg" alt="но результаты показывают обратное" width="849" height="80" loading="lazy"></h2>
           <ul class="outcomes-list">
@@ -134,7 +136,7 @@
             </li>
           </ul>
         </div>
-        <div class="outcomes-testimonials" role="region" aria-label="Отзывы">
+        <div class="outcomes-testimonials" id="footer-reviews" role="region" aria-label="Отзывы">
           <div class="outcomes-review">
             <div class="outcomes-review-slide">
               <img width="1000" height="1000" alt="" loading="lazy">
@@ -149,7 +151,7 @@
           <div class="outcomes-progress" role="group" aria-label="Выбрать отзыв"></div>
         </div>
       </section>
-      <section class="about" aria-labelledby="about-title">
+      <section class="about" id="footer-about" aria-labelledby="about-title">
         <div class="about-intro">
           <picture class="about-portrait">
             <source media="(max-width: 760px)" srcset="./art/about/portrait-small.webp">
@@ -193,13 +195,13 @@
           </article>
         </div>
       </section>
-      <section class="pricing" aria-labelledby="pricing-title">
+      <section class="pricing" id="footer-pricing" aria-labelledby="pricing-title">
         <div class="pricing-heading">
           <p>Форматы сотрудничества</p>
           <h2 id="pricing-title">От отдельной задачи<br> до <img src="./art/pricing/together.svg" alt="совместного" width="328" height="76"> бизнеса</h2>
         </div>
         <div class="pricing-grid">
-          <article class="pricing-card">
+          <article class="pricing-card" id="footer-project-format">
             <img class="pricing-card-art" src="./art/pricing/project.webp" width="612" height="1120" alt="" loading="lazy">
             <h3 lang="en">Project</h3>
             <p class="pricing-caption">Проектная работа</p>
@@ -213,7 +215,7 @@
             </ul>
             <a href="./contact/">Обсудить проект</a>
           </article>
-          <article class="pricing-card">
+          <article class="pricing-card" id="footer-part-time">
             <img class="pricing-card-art" src="./art/pricing/part-time.webp" width="612" height="1120" alt="" loading="lazy">
             <h3 lang="en">Part-time</h3>
             <p class="pricing-caption">Частичная занятость</p>
@@ -227,7 +229,7 @@
             </ul>
             <a href="./contact/">Обсудить занятость</a>
           </article>
-          <article class="pricing-card">
+          <article class="pricing-card" id="footer-full-time">
             <img class="pricing-card-art" src="./art/pricing/full-time.webp" width="612" height="1120" alt="" loading="lazy">
             <h3 lang="en">Full-time</h3>
             <p class="pricing-caption">Полная занятость</p>
@@ -241,7 +243,7 @@
             </ul>
             <a href="./contact/">Предложить вакансию</a>
           </article>
-          <article class="pricing-card">
+          <article class="pricing-card" id="footer-partnership">
             <img class="pricing-card-art" src="./art/pricing/partnership.webp" width="612" height="1120" alt="" loading="lazy">
             <h3 lang="en">Partnership</h3>
             <p class="pricing-caption">Партнёрство</p>
@@ -257,7 +259,7 @@
           </article>
         </div>
       </section>
-      <section class="faq" aria-labelledby="faq-title">
+      <section class="faq" id="footer-faq" aria-labelledby="faq-title">
         <div class="faq-heading"><h2 id="faq-title">Частые вопросы</h2></div>
         <div class="faq-list">
           <article class="faq-item">
@@ -398,6 +400,89 @@
           </article>
         </div>
       </section>
+      <footer class="site-footer" role="contentinfo" aria-label="Футер SLEPZOF">
+        <div class="footer-top">
+          <a class="footer-brand" href="#footer-home"><span aria-hidden="true">✦ </span>SLEPZOF</a>
+          <a class="footer-direct" href="https://t.me/slepzof">Написать в Telegram <span aria-hidden="true">↗</span></a>
+        </div>
+        <nav class="footer-directory" aria-label="Карта сайта">
+          <details class="footer-group" open>
+            <summary>Проекты</summary>
+            <ul>
+              <li><a href="./projects/">Все проекты</a></li>
+              <li><a href="./cases/hash-hedge/">HASH HEDGE</a></li>
+              <li><a href="./cases/onlinesklad/">ONLINESKLAD</a></li>
+              <li><a href="./cases/duckmaster/">DUCKMASTER</a></li>
+              <li><a href="./cases/sober-driver/">SOBER DRIVER</a></li>
+              <li><a href="./cases/apple-bar/">APPLE BAR</a></li>
+              <li><a href="./cases/dead-choices/">DEAD CHOICE</a></li>
+              <li><a href="./cases/vezu-edu/">ВЕЗУ ЕДУ</a></li>
+              <li><a href="./cases/aicors/">AICOUR</a></li>
+              <li><a href="./cases/bonape/">BONAPE</a></li>
+            </ul>
+          </details>
+          <details class="footer-group footer-industries" open>
+            <summary>Индустрии</summary>
+            <ul>
+              <li><a href="./projects/?industry=fintech">FinTech &amp; Web3</a></li>
+              <li><a href="./projects/?industry=saas">SaaS &amp; Enterprise</a></li>
+              <li><a href="./projects/?industry=commerce">E-commerce &amp; Retail</a></li>
+              <li><a href="./projects/?industry=gaming">Gaming &amp; Entertainment</a></li>
+              <li><a href="./projects/?industry=automotive">Automotive &amp; Mobility</a></li>
+              <li><a href="./projects/?industry=martech">MarTech &amp; Media</a></li>
+              <li><a href="./projects/?industry=food">FoodTech &amp; HoReCa</a></li>
+              <li><a href="./projects/?industry=edtech">EdTech</a></li>
+              <li><a href="./projects/?industry=social">Social &amp; Lifestyle</a></li>
+              <li><a href="./projects/?industry=travel">Travel &amp; Hospitality</a></li>
+              <li><a href="./projects/?industry=proptech">PropTech &amp; Construction</a></li>
+              <li><a href="./projects/?industry=health">HealthTech</a></li>
+              <li><a href="./projects/?industry=legal">LegalTech</a></li>
+              <li><a href="./projects/?industry=hr">HRTech</a></li>
+              <li><a href="./projects/?industry=industrial">Industrial &amp; B2B</a></li>
+              <li><a href="./projects/?industry=sports">Sports &amp; Fitness</a></li>
+            </ul>
+          </details>
+          <details class="footer-group" open>
+            <summary>Портфолио</summary>
+            <ul>
+              <li><a href="#footer-skills">Продуктовая экспертиза</a></li>
+              <li><a href="#footer-workflow">Процесс работы</a></li>
+              <li><a href="#footer-industries">Опыт в индустриях</a></li>
+              <li><a href="#footer-experience">Опыт работы</a></li>
+              <li><a href="#footer-results">Результаты</a></li>
+              <li><a href="#footer-reviews">Отзывы</a></li>
+              <li><a href="#footer-about">Обо мне</a></li>
+            </ul>
+            <h3>Сотрудничество</h3>
+            <ul>
+              <li><a href="#footer-pricing">Форматы и тарифы</a></li>
+              <li><a href="#footer-project-format">Проектная работа</a></li>
+              <li><a href="#footer-part-time">Частичная занятость</a></li>
+              <li><a href="#footer-full-time">Полная занятость</a></li>
+              <li><a href="#footer-partnership">Партнёрство</a></li>
+              <li><a href="#footer-faq">Частые вопросы</a></li>
+            </ul>
+          </details>
+          <details class="footer-group" open>
+            <summary>Контакты</summary>
+            <ul>
+              <li><a href="https://t.me/slepzof">Telegram</a></li>
+              <li><a href="mailto:bsleptcov@yandex.com">bsleptcov@yandex.com</a></li>
+              <li><a href="tel:+79883626977">+7 988 362-69-77</a></li>
+              <li><a href="./contact/">Страница связи</a></li>
+            </ul>
+            <h3>Материалы</h3>
+            <ul>
+              <li><a href="./blog/">Блог</a></li>
+              <li><a href="./resume.pdf">Резюме PDF</a></li>
+            </ul>
+          </details>
+        </nav>
+        <div class="footer-bottom">
+          <p>© 2026 SLEPZOF</p>
+          <a href="#footer-home">Наверх <span aria-hidden="true">↑</span></a>
+        </div>
+      </footer>
       <p class="beyond-status" aria-live="polite"></p>
     </section>
   </main>
