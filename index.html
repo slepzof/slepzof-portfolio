@@ -13,10 +13,10 @@
   <link rel="stylesheet" href="./experience.css?v=4">
   <script src="./industry-data.js?v=2" defer></script>
   <script src="./industries.js?v=6" defer></script>
-  <link rel="stylesheet" href="./outcomes.css?v=1">
-  <script src="./outcomes.js?v=1" defer></script>
+  <link rel="stylesheet" href="./outcomes.css?v=2">
+  <script src="./outcomes.js?v=2" defer></script>
   <script src="./experience.js?v=5" defer></script>
-  <script src="./process.js?v=6" defer></script>
+  <script src="./process.js?v=7" defer></script>
   <script src="./hero.js?v=20" defer></script>
 </head>
 <body>
@@ -129,7 +129,7 @@
           </ul>
         </div>
         <div class="outcomes-testimonials" role="region" aria-label="Отзывы">
-          <div class="outcomes-review" aria-live="polite">
+          <div class="outcomes-review">
             <img width="1000" height="1000" alt="" loading="lazy">
             <div>
               <blockquote></blockquote>
@@ -138,11 +138,7 @@
               <a class="outcomes-case" hidden>Читать кейс <span aria-hidden="true">›</span></a>
             </div>
           </div>
-          <div class="outcomes-controls">
-            <button type="button" class="outcomes-previous" aria-label="Предыдущий отзыв">←</button>
-            <button type="button" class="outcomes-next" aria-label="Следующий отзыв">→</button>
-          </div>
-          <div class="outcomes-progress" role="progressbar" aria-label="Текущий отзыв" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"></div>
+          <div class="outcomes-progress" role="group" aria-label="Выбрать отзыв"></div>
         </div>
       </section>
       <p class="beyond-status" aria-live="polite"></p>

@@ -6,7 +6,7 @@ const workProcess = (() => {
   const industries = section.querySelector('.industries');
   const experience = section.querySelector('.experience');
   const outcomes = section.querySelector('.outcomes');
-  const status = section.querySelector('[aria-live]');
+  const status = section.querySelector(':scope > .beyond-status');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const skills = {
     strategy:'Стратегия продукта', analytics:'Аналитика', ux:'UX-архитектура',

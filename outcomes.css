@@ -27,6 +27,14 @@
   border-top: 1px solid #ffffff3b;
 }
 .outcomes-list li:last-child { border-bottom: 1px solid #ffffff3b; }
+.outcomes-list li > * { opacity: 0; translate: 0 12px; }
+.outcomes-list li.is-visible > * {
+  opacity: 1;
+  translate: 0;
+  transition: opacity 400ms ease, translate 400ms ease;
+}
+.outcomes-list li.is-visible .outcomes-value { transition-delay: 160ms; }
+.outcomes-list li.is-visible .outcomes-description { transition-delay: 260ms; }
 .outcomes-list h3 { margin: 0; font-size: clamp(17px, 1.4vw, 20px); font-weight: 500; }
 .outcomes-list h3 span { color: #21c74a; }
 .outcomes-value strong {
@@ -45,36 +53,32 @@
   grid-template-columns: minmax(0, .67fr) minmax(0, 1fr);
   gap: clamp(32px, 3.9vw, 56px);
   align-items: center;
-  touch-action: pan-y;
 }
 .outcomes-review img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
 .outcomes-review blockquote { margin: 0 0 28px; font-size: clamp(23px, 2.8vw, 40px); line-height: 1.38; letter-spacing: -.035em; }
 .outcomes-author { font-size: clamp(18px, 1.66vw, 24px); font-weight: 550; }
 .outcomes-role { margin-top: 5px; font-size: clamp(15px, 1.4vw, 20px); color: #454545; }
 .outcomes-case { display: inline-block; margin-top: 22px; color: #006bd4; }
-.outcomes-controls { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
-.outcomes-controls button {
-  padding: 0;
-  width: 42px;
-  height: 42px;
-  border: 1px solid #e4e4e4;
-  border-radius: 50%;
-  background: #fff;
-  color: inherit;
-  font: inherit;
+.outcomes-progress { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 24px; }
+.outcomes-progress button {
+  position: relative;
+  min-height: 36px;
+  border: 0;
+  background: none;
   cursor: pointer;
 }
-.outcomes-controls button:disabled { opacity: .35; cursor: default; }
-.outcomes-progress { position: absolute; inset: auto 0 0; height: 4px; background: #e4e4e4; }
-.outcomes-progress::after {
+.outcomes-progress button::before, .outcomes-progress button::after {
   content: "";
-  display: block;
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset: auto 0 50%;
+  height: 4px;
+  border-radius: 2px;
+  background: #e4e4e4;
+}
+.outcomes-progress button::after {
   background: #21c74a;
-  transform: scaleX(var(--review-progress, .2));
+  transform: scaleX(var(--review-fill, 0));
   transform-origin: left center;
-  transition: transform 280ms ease;
 }
 @media (max-width: 700px) {
   .outcomes-results { padding-top: 96px; }
@@ -88,5 +92,5 @@
   .outcomes-review blockquote { margin-bottom: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .outcomes-progress::after { transition: none; }
+  .outcomes-list li > *, .outcomes-list li.is-visible > * { opacity: 1; translate: none; transition: none; }
 }
