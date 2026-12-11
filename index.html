@@ -18,6 +18,8 @@
   <script src="./experience.js?v=6" defer></script>
   <script src="./process.js?v=7" defer></script>
   <script src="./hero.js?v=21" defer></script>
+  <link rel="stylesheet" href="./about.css?v=1">
+  <script src="./about.js?v=1" defer></script>
 </head>
 <body>
   <main class="hero">
@@ -141,6 +143,50 @@
             </div>
           </div>
           <div class="outcomes-progress" role="group" aria-label="Выбрать отзыв"></div>
+        </div>
+      </section>
+      <section class="about" aria-labelledby="about-title">
+        <div class="about-intro">
+          <picture class="about-portrait">
+            <source media="(max-width: 760px)" srcset="./art/about/portrait-small.webp">
+            <img src="./art/about/portrait.webp" alt="Портрет Боди Слепзофа" width="1476" height="1576" loading="lazy" decoding="async">
+          </picture>
+          <div class="about-bio">
+            <h2 id="about-title">Bodie Slepzof.</h2>
+            <p class="about-role" lang="en">Product Designer &amp; Builder.</p>
+            <div class="about-paragraphs">
+              <p>Мне всегда было интереснее понять, как устроен продукт, чем просто работать над его внешним видом.</p>
+              <p>Я привык задавать вопросы, проверять гипотезы и искать решения за пределами привычных обязанностей дизайнера. Именно так я пришёл к комплексному созданию продуктов, объединив дизайн, маркетинг, технологии и управление.</p>
+              <p>Сейчас я активно изучаю возможности искусственного интеллекта в бизнесе и применяю их на практике, сокращая путь от идеи до реализации.</p>
+            </div>
+            <a class="about-more" href="#about-facts">Больше обо мне <span aria-hidden="true">›</span></a>
+          </div>
+        </div>
+        <div class="about-facts" id="about-facts" role="group" aria-label="Больше обо мне" tabindex="-1">
+          <article>
+            <img src="./art/about/education.webp" alt="" width="288" height="288" loading="lazy">
+            <h3>Высшее образование</h3>
+            <p>Прикладная математика и информатика.</p>
+            <p>ВолГУ, 2020–2024.</p>
+          </article>
+          <article>
+            <img src="./art/about/english.webp" alt="" width="288" height="288" loading="lazy">
+            <h3>Английский B2</h3>
+            <p lang="en">Upper-Intermediate.</p>
+            <p>Общение и работа на английском.</p>
+          </article>
+          <article>
+            <img src="./art/about/games.webp" alt="" width="288" height="288" loading="lazy">
+            <h3>Игры</h3>
+            <p>Стратегии, экшен и RPG.</p>
+            <p>От RimWorld и Sid Meier’s Civilization VII до CS2.</p>
+          </article>
+          <article>
+            <img src="./art/about/sports.webp" alt="" width="288" height="288" loading="lazy">
+            <h3>Спорт</h3>
+            <p>Более 10 лет активного спорта в разных дисциплинах.</p>
+            <p>Дзюдо, бокс и тхэквондо.</p>
+          </article>
         </div>
       </section>
       <p class="beyond-status" aria-live="polite"></p>
