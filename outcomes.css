@@ -54,7 +54,7 @@
   gap: clamp(32px, 3.9vw, 56px);
   align-items: center;
 }
-.outcomes-review img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
+.outcomes-review img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
 .outcomes-review blockquote { margin: 0 0 28px; font-size: clamp(23px, 2.8vw, 40px); line-height: 1.38; letter-spacing: -.035em; }
 .outcomes-author { font-size: clamp(18px, 1.66vw, 24px); font-weight: 550; }
 .outcomes-role { margin-top: 5px; font-size: clamp(15px, 1.4vw, 20px); color: #454545; }
