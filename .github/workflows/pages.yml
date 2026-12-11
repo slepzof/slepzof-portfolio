@@ -18,7 +18,7 @@ jobs:
       url: ${{ steps.publish.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir public && cp -R index.html hero.css hero.js beyond.css beyond.js process.css process.js industries.css industries.js industry-data.js experience.js experience.css outcomes.js outcomes.css about.js about.css pricing.js pricing.css resume.pdf art cases contact projects blog public/
+      - run: mkdir public && cp -R index.html hero.css hero.js beyond.css beyond.js process.css process.js industries.css industries.js industry-data.js experience.js experience.css outcomes.js outcomes.css about.js about.css pricing.js pricing.css faq.js faq.css resume.pdf art cases contact projects blog public/
       - name: Install experience assets
         run: python3 .github/scripts/install-experience-assets.py
       - uses: actions/upload-pages-artifact@v3
