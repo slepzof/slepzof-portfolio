@@ -6,6 +6,7 @@ const workProcess = (() => {
   const industries = section.querySelector('.industries');
   const experience = section.querySelector('.experience');
   const outcomes = section.querySelector('.outcomes');
+  const about = section.querySelector('.about');
   const status = section.querySelector(':scope > .beyond-status');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const skills = {
@@ -43,6 +44,8 @@ const workProcess = (() => {
   let pendingScroll = null;
   let frame = 0;
   let sectionAnimations = [];
+  let aboutReached = false;
+  let previousScrollTop = 0;
   const ctaStart = () => Math.max(0, industries.offsetTop - section.clientHeight);
 
   function allowsNativeScroll(direction) {
@@ -54,8 +57,22 @@ const workProcess = (() => {
   }
 
   section.addEventListener('scroll', () => {
+    const top = section.scrollTop;
+    const previous = previousScrollTop;
+    previousScrollTop = top;
     if (outcomesDeck.isOpen()) {
-      if (!busy && section.scrollTop < outcomes.offsetTop) section.scrollTop = outcomes.offsetTop;
+      if (busy) return;
+      if (top < outcomes.offsetTop) {
+        section.scrollTop = outcomes.offsetTop;
+        return;
+      }
+      const target = about.offsetTop;
+      const threshold = target - Math.min(140, section.clientHeight * .2);
+      if (top < threshold - 4) aboutReached = false;
+      if (!aboutReached && previous < threshold && top >= threshold) {
+        aboutReached = true;
+        scrollToPosition(target, 650);
+      }
       return;
     }
     if (!busy && !experienceDeck.isOpen() && industriesReached && section.scrollTop > industries.offsetTop) section.scrollTop = industries.offsetTop;
@@ -240,6 +257,8 @@ const workProcess = (() => {
     if (opened) {
       render();
       section.scrollTop = experienceDeck.isOpen() ? experience.offsetTop : Math.max(0, Number(state.scrollTop) || 0);
+      previousScrollTop = section.scrollTop;
+      aboutReached = previousScrollTop >= about.offsetTop - Math.min(140, section.clientHeight * .2);
     }
   }
 

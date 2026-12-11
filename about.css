@@ -5,7 +5,7 @@
 .about-intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  min-height: clamp(690px, 62.5vw, 1010px);
+  min-height: 100dvh;
   background: radial-gradient(ellipse at 2% 20%, #4f3422, #121212 58%);
 }
 .about-portrait {
@@ -17,6 +17,9 @@
   display: block;
   width: 100%;
   height: auto;
+  max-height: 100dvh;
+  object-fit: contain;
+  object-position: left bottom;
 }
 .about-bio {
   align-self: center;
@@ -85,15 +88,26 @@
 .about[data-visible] .about-bio { animation: about-reveal 650ms cubic-bezier(.2,.7,.25,1) both; }
 .about[data-visible] .about-bio { animation-delay: 80ms; }
 @keyframes about-reveal { from { opacity: 0; translate: 0 16px; } }
+@media (min-width: 761px) and (max-height: 760px) {
+  .about-bio { margin-top: 78px; margin-bottom: 24px; }
+  .about-bio h2 { font-size: clamp(32px, 6.9dvh, 52px); }
+  .about-role { font-size: clamp(25px, 5.85dvh, 43px); }
+  .about-paragraphs { margin-top: 18px; gap: 18px; font-size: clamp(16px, 3dvh, 21px); }
+  .about-more { font-size: clamp(16px, 3dvh, 21px); margin-top: 20px; }
+}
 @media (max-width: 760px) {
   .about-intro { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .about-portrait { width: min(100%, 530px); justify-self: center; padding-top: 62px; }
-  .about-bio { margin: 0; padding: 28px var(--gutter) 38px; }
+  .about-portrait { grid-row: 2; width: min(100%, 460px); justify-self: center; }
+  .about-bio { margin: 0; padding: 88px var(--gutter) 22px; }
   .about-bio h2 { font-size: clamp(32px, 9.2vw, 43px); }
   .about-role { margin-top: 7px; font-size: clamp(20px, 6.15vw, 31px); }
   .about-paragraphs { font-size: clamp(15px, 4.1vw, 18px); }
-  .about-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 16px; }
-  .about-facts h3 { margin-top: 16px; }
+  .about-facts { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .about-facts article { display: grid; grid-template-columns: 61px minmax(0, 1fr); column-gap: 14px; }
+  .about-facts article + article { border-top: 1px solid #ffffff20; padding-top: 20px; }
+  .about-facts img { width: 61px; grid-row: 1 / span 3; }
+  .about-facts h3, .about-facts p { grid-column: 2; }
+  .about-facts h3 { margin: 0 0 6px; }
   .about-facts p { margin-bottom: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {

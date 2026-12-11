@@ -17,7 +17,7 @@
 .faq-item h3 { margin: 0; }
 .faq-question {
   display: grid;
-  grid-template-columns: 24px minmax(0, 1fr) 24px;
+  grid-template-columns: 18px minmax(0, 1fr) 18px;
   gap: clamp(12px, 2vw, 24px);
   align-items: center;
   width: 100%;
@@ -33,10 +33,10 @@
   line-height: 1.28;
   cursor: pointer;
 }
-.faq-question > svg { color: #168337; }
-.faq-question svg { display: block; width: 24px; height: 24px; fill: currentColor; }
+.faq-question > svg { color: #21c74a; }
+.faq-question svg { display: block; width: 18px; height: 18px; fill: currentColor; }
 .faq-toggle { display: grid; place-items: center; }
-.faq-toggle svg { grid-area: 1 / 1; width: 17px; height: 17px; transition: opacity 200ms ease, scale 240ms ease; }
+.faq-toggle svg { grid-area: 1 / 1; width: 14px; height: 14px; transition: opacity 200ms ease, scale 240ms ease; }
 .faq-toggle .faq-minus { opacity: 0; scale: .8; }
 .faq-question[aria-expanded="true"] .faq-plus { opacity: 0; scale: .8; }
 .faq-question[aria-expanded="true"] .faq-minus { opacity: 1; scale: 1; }
@@ -46,11 +46,11 @@
   opacity: 0;
   transition: grid-template-rows 360ms cubic-bezier(.2,.7,.25,1), opacity 240ms ease;
 }
-.faq-question:focus-visible { outline: 2px solid #168337; outline-offset: -2px; border-radius: 6px; }
+.faq-question:focus-visible { outline: 2px solid #21c74a; outline-offset: -2px; border-radius: 6px; }
 .faq-item:has(.faq-question[aria-expanded="true"]) .faq-answer { grid-template-rows: 1fr; opacity: 1; }
 .faq-answer-inner { min-height: 0; overflow: hidden; }
 .faq-answer p {
-  padding: 0 calc(24px + clamp(12px, 2vw, 24px)) 22px;
+  padding: 0 calc(18px + clamp(12px, 2vw, 24px)) 22px;
   font-size: clamp(15px, 1.4vw, 20px);
   line-height: 1.42;
   color: #525252;
