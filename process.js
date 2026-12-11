@@ -6,7 +6,10 @@ const workProcess = (() => {
   const industries = section.querySelector('.industries');
   const experience = section.querySelector('.experience');
   const outcomes = section.querySelector('.outcomes');
-  const about = section.querySelector('.about');
+  const snapSections = [
+    {element:section.querySelector('.about'), duration:650, reached:false},
+    {element:section.querySelector('.final-cta'), duration:1020, reached:false},
+  ];
   const status = section.querySelector(':scope > .beyond-status');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const skills = {
@@ -44,7 +47,6 @@ const workProcess = (() => {
   let pendingScroll = null;
   let frame = 0;
   let sectionAnimations = [];
-  let aboutReached = false;
   let previousScrollTop = 0;
   const ctaStart = () => Math.max(0, industries.offsetTop - section.clientHeight);
 
@@ -66,12 +68,16 @@ const workProcess = (() => {
         section.scrollTop = outcomes.offsetTop;
         return;
       }
-      const target = about.offsetTop;
-      const threshold = target - Math.min(140, section.clientHeight * .2);
-      if (top < threshold - 4) aboutReached = false;
-      if (!aboutReached && previous < threshold && top >= threshold) {
-        aboutReached = true;
-        scrollToPosition(target, 650);
+      const approach = Math.min(140, section.clientHeight * .2);
+      for (const snap of snapSections) {
+        const target = snap.element.offsetTop;
+        const threshold = target - approach;
+        if (top < threshold - 4) snap.reached = false;
+        if (!snap.reached && previous < threshold && top >= threshold) {
+          snap.reached = true;
+          scrollToPosition(target, snap.duration);
+          break;
+        }
       }
       return;
     }
@@ -258,7 +264,8 @@ const workProcess = (() => {
       render();
       section.scrollTop = experienceDeck.isOpen() ? experience.offsetTop : Math.max(0, Number(state.scrollTop) || 0);
       previousScrollTop = section.scrollTop;
-      aboutReached = previousScrollTop >= about.offsetTop - Math.min(140, section.clientHeight * .2);
+      const approach = Math.min(140, section.clientHeight * .2);
+      snapSections.forEach(snap => { snap.reached = previousScrollTop >= snap.element.offsetTop - approach; });
     }
   }
 
