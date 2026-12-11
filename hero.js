@@ -129,8 +129,17 @@ function createMetrics(items, highlight, clone = false) {
   return group;
 }
 
+function centerMobileMetric() {
+  const metric = track.querySelector('.metric.active');
+  if (!mobile.matches || !metric || hero.classList.contains('final')) return;
+  const offset = (ribbon.clientWidth - metric.offsetWidth) / 2 - metric.offsetLeft;
+  track.style.transform = 'translateX(' + offset + 'px)';
+}
+new ResizeObserver(centerMobileMetric).observe(ribbon);
+
 function setRibbon() {
   marquee?.cancel();
+  track.style.transform = '';
   ribbon.classList.toggle('focused', active > 0);
   if (active === 0) {
     const items = [...overview, ...projectMetrics];
@@ -141,8 +150,9 @@ function setRibbon() {
       marquee = track.animate([{transform:'translateX(0)'}, {transform:'translateX(-' + width + 'px)'}], {delay: 1000, duration: width * 22, iterations: Infinity});
     }
   } else {
-    const start = Math.max(0, active - (mobile.matches ? 1 : 4));
+    const start = mobile.matches ? 0 : Math.max(0, active - 4);
     track.replaceChildren(createMetrics(projectMetrics.slice(start), active - 1 - start));
+    centerMobileMetric();
   }
 }
 

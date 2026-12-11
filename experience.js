@@ -349,10 +349,13 @@ const experienceDeck = (() => {
     art.decoding = 'async';
     art.addEventListener('error', () => art.classList.add('is-missing'));
     art.src = './art/experience/Cases-Card' + (image ? '-' + image : '') + '.webp';
-    const blurArt = art.cloneNode();
-    blurArt.classList.add('experience-card-art-blur');
-    blurArt.setAttribute('aria-hidden', 'true');
-    blurArt.addEventListener('error', () => blurArt.classList.add('is-missing'));
+    const blurLayers = Array.from({length:3}, () => {
+      const layer = art.cloneNode();
+      layer.classList.add('experience-card-art-blur');
+      layer.setAttribute('aria-hidden', 'true');
+      layer.addEventListener('error', () => layer.classList.add('is-missing'));
+      return layer;
+    });
     const copy = document.createElement('div');
     copy.className = 'experience-card-copy';
     const caption = document.createElement('p');
@@ -416,7 +419,7 @@ const experienceDeck = (() => {
       a.innerHTML = '<img src="./art/experience/arrow.svg" alt="">';
       footer.append(a);
     }
-    card.append(art, blurArt, copy, footer);
+    card.append(art, ...blurLayers, copy, footer);
     currentGroup.append(card);
   }
   let opened = false;

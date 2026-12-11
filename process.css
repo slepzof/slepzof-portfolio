@@ -153,7 +153,10 @@
   .workflow-steps { margin: 0 14px; padding: 0 0 35px 10px; }
   .workflow-step { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 0 0 28px 16px; min-height: 0; }
   .workflow-label::before { left: -24px; width: 7px; height: 7px; border-width: 4px; }
-  .workflow-detail h3 { margin: 5px 0 8px; }
+  .workflow-label { font-size: clamp(13px, 4.07vw, 16px); }
+  .workflow-detail h3 { font-size: clamp(22px, 7.12vw, 28px); margin: 5px 0 8px; }
+  .workflow-detail p { font-size: clamp(13px, 4.07vw, 16px); font-weight: 400; line-height: 1.25; }
+  .workflow-detail li { font-size: clamp(11px, 3.35vw, 13px); }
   .workflow-detail ul { margin-top: 12px; }
   .workflow-art { width: min(100%, 37dvh); justify-self: center; }
   .workflow-cta { min-height: min(148vw, max(510px, calc(100dvh - 98px)), 720px); padding: 110px 24px 130px; }
@@ -169,3 +172,4 @@
 @media (prefers-reduced-motion: reduce) {
   .workflow *, .workflow-steps::after, .workflow-label::before { animation: none; transition: none; }
 }
+

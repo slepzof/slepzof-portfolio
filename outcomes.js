@@ -1,11 +1,6 @@
 const outcomesDeck = (() => {
   const section = document.querySelector('.outcomes');
   const review = section.querySelector('.outcomes-review');
-  const image = review.querySelector('img');
-  const quote = review.querySelector('blockquote');
-  const author = review.querySelector('.outcomes-author');
-  const role = review.querySelector('.outcomes-role');
-  const link = review.querySelector('.outcomes-case');
   const progress = section.querySelector('.outcomes-progress');
   const reviews = [
     ['alexey', 'Времена года для меня как ребёнок. Богдан помог запуститься, и с ним всегда можно было решить любой вопрос.', 'Алексей Д.', 'CEO РСК & Времена года'],
@@ -19,9 +14,24 @@ const outcomesDeck = (() => {
   let frame = 0;
   let elapsed = 0;
   let previousTime;
-  let animation;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const scroller = section.closest('.workflow');
+  const template = review.firstElementChild;
+  const slides = reviews.map(([portrait, words, name, job, slug]) => {
+    const slide = template.cloneNode(true);
+    slide.querySelector('img').src = './art/outcomes/' + portrait + '.webp';
+    const quote = slide.querySelector('blockquote');
+    quote.textContent = '“' + words + '”';
+    quote.lang = portrait === 'alex' ? 'en' : 'ru';
+    slide.querySelector('.outcomes-author').textContent = name;
+    slide.querySelector('.outcomes-role').textContent = job;
+    const link = slide.querySelector('.outcomes-case');
+    link.hidden = !slug;
+    if (slug) link.href = './cases/' + slug + '/';
+    return slide;
+  });
+  review.replaceChildren(...slides);
+
   const segments = reviews.map(([, , name], position) => {
     const segment = document.createElement('button');
     segment.type = 'button';
@@ -49,16 +59,15 @@ const outcomesDeck = (() => {
   }
 
   function show(position, animate = true) {
+    const previous = index;
     index = Math.max(0, Math.min(reviews.length - 1, position));
-    const [portrait, words, name, job, slug] = reviews[index];
-    image.src = './art/outcomes/' + portrait + '.webp';
-    quote.textContent = '“' + words + '”';
-    quote.lang = portrait === 'alex' ? 'en' : 'ru';
-    author.textContent = name;
-    role.textContent = job;
-    link.hidden = !slug;
-    if (slug) link.href = './cases/' + slug + '/';
-    else link.removeAttribute('href');
+    slides.forEach((slide, position) => {
+      const active = position === index;
+      slide.inert = !active;
+      slide.setAttribute('aria-hidden', String(!active));
+      slide.classList.toggle('is-outgoing', position === previous && !active && animate);
+      slide.classList.toggle('is-active', active);
+    });
     elapsed = 0;
     previousTime = undefined;
     segments.forEach((segment, position) => {
@@ -66,10 +75,6 @@ const outcomesDeck = (() => {
       else segment.removeAttribute('aria-current');
       segment.style.setProperty('--review-fill', position < index ? 1 : 0);
     });
-    if (animate && !reduced.matches) {
-      animation?.cancel();
-      animation = review.animate([{opacity:.55}, {opacity:1}], {duration:280, easing:'ease-out'});
-    }
     resume();
   }
 

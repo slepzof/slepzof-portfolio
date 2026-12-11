@@ -26,19 +26,20 @@
 .experience-card { position: relative; flex: 0 0 var(--card-width); width: var(--card-width); height: var(--card-height); border-radius: 24px; overflow: hidden; color: #fff; background: var(--card-color); isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; }
 .experience-card-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
 .experience-card-art.is-missing { display: none; }
-/* PDF: the 400 × 256 lower blur panel starts at y=304 of 560.
-   Clip the blurred copy, not the source art. Preserve the reference edge. */
 .experience-card-art-blur {
   z-index: 0;
-  filter: blur(calc(var(--card-width) * .05));
-  clip-path: inset(54.285714% 0 0);
+  filter: blur(calc(var(--card-width) * var(--blur-strength)));
+  mask-image: linear-gradient(transparent var(--blur-start), #000 var(--blur-end));
   pointer-events: none;
 }
+.experience-card-art-blur:nth-of-type(2) { --blur-strength: .013; --blur-start: 43%; --blur-end: 57%; }
+.experience-card-art-blur:nth-of-type(3) { --blur-strength: .030; --blur-start: 50%; --blur-end: 68%; }
+.experience-card-art-blur:nth-of-type(4) { --blur-strength: .050; --blur-start: 60%; --blur-end: 78%; }
 .experience-card::after {
   content: "";
   position: absolute;
-  inset: 54.285714% 0 0;
-  background: linear-gradient(180deg, rgb(0 0 0 / .02), rgb(0 0 0 / .13));
+  inset: 0;
+  background: linear-gradient(transparent 46%, rgb(0 0 0 / .15));
   pointer-events: none;
   z-index: 0;
 }

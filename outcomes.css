@@ -45,17 +45,33 @@
   letter-spacing: -.035em;
 }
 .outcomes-value p { margin-top: 9px; font-size: clamp(15px, 1.4vw, 20px); color: #d3d3d3; }
-.outcomes-description { font-size: clamp(15px, 1.25vw, 18px); line-height: 1.32; color: #d3d3d3; }
-.outcomes-description strong { font-weight: 550; color: white; }
+.outcomes-description { font-weight: 400; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.32; color: #d3d3d3; }
+.outcomes-description strong { font-weight: 650; color: white; }
 .outcomes-testimonials { position: relative; padding: var(--gutter); }
-.outcomes-review {
+.outcomes-review { display: grid; isolation: isolate; }
+.outcomes-review-slide {
+  grid-area: 1 / 1;
+  background: #fff;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.outcomes-review-slide.is-outgoing { opacity: 1; visibility: visible; z-index: 1; }
+.outcomes-review-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 2;
+  transition: opacity 550ms ease;
+}
+.outcomes-review-slide {
   display: grid;
   grid-template-columns: minmax(0, .67fr) minmax(0, 1fr);
   gap: clamp(32px, 3.9vw, 56px);
   align-items: center;
 }
-.outcomes-review img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
-.outcomes-review blockquote { margin: 0 0 28px; font-size: clamp(23px, 2.8vw, 40px); line-height: 1.38; letter-spacing: -.035em; }
+.outcomes-review-slide img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
+.outcomes-review-slide blockquote { margin: 0 0 28px; font-size: clamp(23px, 2.8vw, 40px); line-height: 1.38; letter-spacing: -.035em; }
 .outcomes-author { font-size: clamp(18px, 1.66vw, 24px); font-weight: 550; }
 .outcomes-role { margin-top: 5px; font-size: clamp(15px, 1.4vw, 20px); color: #454545; }
 .outcomes-case { display: inline-block; margin-top: 22px; color: #006bd4; }
@@ -88,9 +104,10 @@
   .outcomes-list li { grid-template-columns: minmax(0, 1fr); gap: 13px; }
   .outcomes-list h3 br { display: none; }
   .outcomes-testimonials { padding-block: 28px; }
-  .outcomes-review { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-  .outcomes-review blockquote { margin-bottom: 18px; }
+  .outcomes-review-slide { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .outcomes-review-slide blockquote { margin-bottom: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .outcomes-review-slide.is-active { transition: none; }
   .outcomes-list li > *, .outcomes-list li.is-visible > * { opacity: 1; translate: none; transition: none; }
 }
