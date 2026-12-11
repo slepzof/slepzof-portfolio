@@ -380,7 +380,7 @@ hero.addEventListener('wheel', event => {
     const now = performance.now();
     const fresh = now - wheelTime > 180;
     wheelTime = now;
-    if (experienceDeck.scroll(delta * (event.deltaMode ? 16 : 1), fresh)) workProcess.leaveExperience();
+    workProcess.exitExperience(experienceDeck.scroll(delta * (event.deltaMode ? 16 : 1), fresh));
     return;
   }
   if (workProcess.allowsNativeScroll(delta)) return;
@@ -412,7 +412,7 @@ hero.addEventListener('touchmove', event => {
 }, {passive:false});
 hero.addEventListener('touchcancel', () => { touchStart = null; experienceDeck.endTouch(); });
 hero.addEventListener('touchend', event => {
-  if (workProcess.experienceReady()) { if (experienceDeck.endTouch()) workProcess.leaveExperience(); touchStart = null; return; }
+  if (workProcess.experienceReady()) { workProcess.exitExperience(experienceDeck.endTouch()); touchStart = null; return; }
   if (!touchStart) return;
   const touch = event.changedTouches[0];
   const x = touchStart.clientX - touch.clientX;
@@ -424,7 +424,7 @@ hero.addEventListener('touchend', event => {
 document.addEventListener('keydown', event => {
   const directions = {ArrowDown:1, ArrowRight:1, PageDown:1, ArrowUp:-1, ArrowLeft:-1, PageUp:-1};
   if (!(event.key in directions) || event.altKey || event.metaKey || event.ctrlKey) return;
-  if (workProcess.experienceReady()) { event.preventDefault(); if (experienceDeck.scroll(directions[event.key] * (event.key.startsWith('Page') ? innerWidth * .8 : 120))) workProcess.leaveExperience(); return; }
+  if (workProcess.experienceReady()) { event.preventDefault(); workProcess.exitExperience(experienceDeck.scroll(directions[event.key] * (event.key.startsWith('Page') ? innerWidth * .8 : 120))); return; }
   if (workProcess.allowsNativeScroll(directions[event.key])) {
     event.preventDefault();
     document.querySelector('.workflow').scrollBy({top: directions[event.key] * (event.key.startsWith('Page') ? innerHeight * .85 : 72)});

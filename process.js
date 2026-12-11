@@ -5,6 +5,7 @@ const workProcess = (() => {
   const cta = section.querySelector('.workflow-cta');
   const industries = section.querySelector('.industries');
   const experience = section.querySelector('.experience');
+  const outcomes = section.querySelector('.outcomes');
   const status = section.querySelector('[aria-live]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const skills = {
@@ -45,11 +46,18 @@ const workProcess = (() => {
   const ctaStart = () => Math.max(0, industries.offsetTop - section.clientHeight);
 
   function allowsNativeScroll(direction) {
+    if (!section.hidden && !busy && outcomesDeck.isOpen()) {
+      return direction >= 0 || section.scrollTop > outcomes.offsetTop + 2;
+    }
     return !section.hidden && !busy && industriesReached && !experienceDeck.isOpen() &&
       (direction > 0 ? section.scrollTop < industries.offsetTop - 2 : section.scrollTop > ctaStart() + 2);
   }
 
   section.addEventListener('scroll', () => {
+    if (outcomesDeck.isOpen()) {
+      if (!busy && section.scrollTop < outcomes.offsetTop) section.scrollTop = outcomes.offsetTop;
+      return;
+    }
     if (!busy && !experienceDeck.isOpen() && industriesReached && section.scrollTop > industries.offsetTop) section.scrollTop = industries.offsetTop;
     if (!busy && !experienceDeck.isOpen() && industriesReached && section.scrollTop <= ctaStart() + 1) {
       industriesReached = false;
@@ -70,6 +78,7 @@ const workProcess = (() => {
     industries.inert = !finished;
     if (!finished) {
       experienceDeck.open(false);
+      outcomesDeck.open(false);
       industriesReached = false;
       section.classList.remove('workflow-free');
     }
@@ -150,10 +159,24 @@ const workProcess = (() => {
     if (busy || experienceDeck.isOpen()) return;
     scrollToPosition(experience.offsetTop, 650, () => { experienceDeck.open(true); });
   }
+  function exitExperience(direction) {
+    if (direction < 0) leaveExperience();
+    if (direction <= 0 || busy || !experienceDeck.isOpen()) return;
+    experienceDeck.open(false);
+    outcomesDeck.open(true);
+    scrollToPosition(outcomes.offsetTop, 650, () => { section.classList.add('workflow-free'); });
+  }
   function step(direction) {
     if (busy) return;
+    if (outcomesDeck.isOpen()) {
+      if (direction < 0 && section.scrollTop <= outcomes.offsetTop + 2) {
+        outcomesDeck.open(false);
+        scrollToPosition(experience.offsetTop, 650, () => { experienceDeck.open(true); });
+      }
+      return;
+    }
     if (experienceDeck.isOpen()) {
-      if (experienceDeck.scroll(direction * 180)) leaveExperience();
+      exitExperience(experienceDeck.scroll(direction * 180));
       return;
     }
     if (industriesReached && direction > 0 && section.scrollTop >= industries.offsetTop - 2) { enterExperience(); return; }
@@ -202,7 +225,7 @@ const workProcess = (() => {
     busy = false;
   }
 
-  function snapshot() { return {open: !section.hidden, position, industriesReached, scrollTop: section.scrollTop, experience:experienceDeck.snapshot()}; }
+  function snapshot() { return {open: !section.hidden, position, industriesReached, scrollTop: section.scrollTop, experience:experienceDeck.snapshot(), outcomes:outcomesDeck.snapshot()}; }
 
   function restore(state) {
     settle();
@@ -212,6 +235,7 @@ const workProcess = (() => {
     beyond.inert = opened;
     industriesReached = opened && position === rows.length && Boolean(state.industriesReached);
     section.classList.toggle('workflow-free', industriesReached);
+    outcomesDeck.restore(opened && industriesReached ? state.outcomes : null);
     experienceDeck.restore(opened && industriesReached ? state.experience : null);
     if (opened) {
       render();
@@ -221,5 +245,5 @@ const workProcess = (() => {
 
   beyond.addEventListener('beyond:advance', () => moveSection(true));
   window.addEventListener('resize', () => { if (!section.hidden) render(); });
-  return {isOpen: () => !section.hidden, step, allowsNativeScroll, snapshot, restore, settle, leaveExperience, experienceReady:()=>!busy && experienceDeck.isOpen()};
+  return {isOpen: () => !section.hidden, step, allowsNativeScroll, snapshot, restore, settle, leaveExperience, exitExperience, experienceReady:()=>!busy && experienceDeck.isOpen()};
 })();

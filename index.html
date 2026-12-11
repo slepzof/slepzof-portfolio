@@ -13,9 +13,11 @@
   <link rel="stylesheet" href="./experience.css?v=4">
   <script src="./industry-data.js?v=2" defer></script>
   <script src="./industries.js?v=6" defer></script>
-  <script src="./experience.js?v=4" defer></script>
-  <script src="./process.js?v=5" defer></script>
-  <script src="./hero.js?v=19" defer></script>
+  <link rel="stylesheet" href="./outcomes.css?v=1">
+  <script src="./outcomes.js?v=1" defer></script>
+  <script src="./experience.js?v=5" defer></script>
+  <script src="./process.js?v=6" defer></script>
+  <script src="./hero.js?v=20" defer></script>
 </head>
 <body>
   <main class="hero">
@@ -89,6 +91,59 @@
           <a class="experience-all" href="./projects/">Все 140 проектов ↗</a>
         </div>
         <div class="experience-viewport" role="region" aria-label="Опыт работы по годам" tabindex="0"><div class="experience-track"></div></div>
+      </section>
+      <section class="outcomes" aria-labelledby="outcomes-title" inert>
+        <div class="outcomes-results">
+          <h2 id="outcomes-title">О качестве моей работы можно спорить<br> вечно, <img src="./art/outcomes/reverse.svg" alt="но результаты показывают обратное" width="849" height="80" loading="lazy"></h2>
+          <ul class="outcomes-list">
+            <li>
+              <h3>Низкое <span>удержание<br> пользователей</span></h3>
+              <div class="outcomes-value"><strong>4% → 39%</strong><p>Удержание на седьмой день</p></div>
+              <p class="outcomes-description"><strong>DuckMaster.</strong> Внедрил Crash, дуэли, лабиринты предложений и экономику кланов, проверяя игровые механики и экономические модели через A/B-тестирование. Средняя продолжительность игровой сессии выросла с 14 до 26 минут.</p>
+            </li>
+            <li>
+              <h3>Слабая<br> <span>монетизация</span></h3>
+              <div class="outcomes-value"><strong>+174%</strong><p>Рост количества покупок</p></div>
+              <p class="outcomes-description"><strong>Horny Villa.</strong> Переработал магазин, добавив превью будущих улучшений героинь и отдельную покупку монет и энергии. Изменил сценарии получения и прокачки персонажей, внедрил скины, ограниченные предложения и тематические события на базе существующих игровых механик.</p>
+            </li>
+            <li>
+              <h3>Недостаток<br> <span>клиентов</span></h3>
+              <div class="outcomes-value"><strong>471</strong><p>Бронирование за зиму</p></div>
+              <p class="outcomes-description"><strong>Greenbox.</strong> Запустил предзаказ газонов зимой со скидкой около 15%, разработал сайт-воронку, дополнительные предложения и скрипты продаж для менеджеров. Параллельно развивал SEO для привлечения клиентов в течение сезона, по итогам которого компания выполнила около 1 400 заказов.</p>
+            </li>
+            <li>
+              <h3>Долгая и дорогая<br> <span>разработка</span></h3>
+              <div class="outcomes-value"><strong>×4</strong><p>Ускорение разработки</p></div>
+              <p class="outcomes-description"><strong>Pixel Drop.</strong> С помощью ИИ нашёл и объединил технические решения, сократив разработку механики открытия кейсов с двух месяцев до недели. Организовал параллельную работу дизайна, Frontend, Backend и QA, внедрил прогнозирование сроков. Сдал продукт примерно за три недели вместо запланированных двух с половиной месяцев.</p>
+            </li>
+            <li>
+              <h3><span>Запуск продукта</span> с<br> нуля</h3>
+              <div class="outcomes-value"><strong>36 782</strong><p>Пользователи сервиса</p></div>
+              <p class="outcomes-description"><strong>Трезвый Водитель.</strong> Подготовил техническое задание на 300 страниц, сократив смету разработки с 3 млн до менее 1 млн ₽. Спроектировал два приложения, сайт и административную панель. Запустил рекламную кампанию, которая привлекла 2 400 клиентов с первым заказом и продолжает работать спустя несколько лет без изменений.</p>
+            </li>
+            <li>
+              <h3><span>Автоматизация</span><br> отдела продаж</h3>
+              <div class="outcomes-value"><strong>17 568</strong><p>Заявок обработано ИИ</p></div>
+              <p class="outcomes-description"><strong>Automotive.</strong> С нуля разработал систему голосовой квалификации клиентов, распределения заявок в Bitrix24 и формирования коммерческих предложений и технической документации на основе переговоров. Если менеджер не отвечал в течение 15 минут, ИИ самостоятельно продолжал диалог, сохраняя контекст сделки и индивидуальный стиль общения менеджера.</p>
+            </li>
+          </ul>
+        </div>
+        <div class="outcomes-testimonials" role="region" aria-label="Отзывы">
+          <div class="outcomes-review" aria-live="polite">
+            <img width="1000" height="1000" alt="" loading="lazy">
+            <div>
+              <blockquote></blockquote>
+              <p class="outcomes-author"></p>
+              <p class="outcomes-role"></p>
+              <a class="outcomes-case" hidden>Читать кейс <span aria-hidden="true">›</span></a>
+            </div>
+          </div>
+          <div class="outcomes-controls">
+            <button type="button" class="outcomes-previous" aria-label="Предыдущий отзыв">←</button>
+            <button type="button" class="outcomes-next" aria-label="Следующий отзыв">→</button>
+          </div>
+          <div class="outcomes-progress" role="progressbar" aria-label="Текущий отзыв" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"></div>
+        </div>
       </section>
       <p class="beyond-status" aria-live="polite"></p>
     </section>

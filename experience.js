@@ -466,20 +466,26 @@ const experienceDeck = (() => {
     touch = null;
     if (value) { updateYear(); fitTitles(); }
   }
+  const atStart = () => viewport.scrollLeft <= 1;
+  const atEnd = () => viewport.scrollLeft >= viewport.scrollWidth - viewport.clientWidth - 2;
   function scroll(delta, allowExit = true) {
-    if (!opened || !delta || performance.now() - enteredAt < 200) return false;
-    const atStart = viewport.scrollLeft <= 1;
-    if (delta < 0 && atStart && allowExit) {
+    if (!opened || !delta || performance.now() - enteredAt < 200) return 0;
+    const direction = Math.sign(delta);
+    if (allowExit && (direction < 0 ? atStart() : atEnd())) {
       const now = performance.now();
-      if (edgeAt && now - edgeAt < 240) return false;
+      if (edgeAt && now - edgeAt < 240) return 0;
       edgeAt = now;
-      return true;
+      return direction;
     }
     edgeAt = 0;
     viewport.scrollLeft += delta;
-    return false;
+    return 0;
   }
-  function startTouch(event) { if (opened && event.touches.length === 1) touch = {x:event.touches[0].clientX,y:event.touches[0].clientY,atStart:viewport.scrollLeft<=1,total:0}; }
+  function startTouch(event) {
+    if (opened && event.touches.length === 1) {
+      touch = {x:event.touches[0].clientX, y:event.touches[0].clientY, atStart:atStart(), atEnd:atEnd(), total:0};
+    }
+  }
   function moveTouch(event) {
     if (!opened || !touch || event.touches.length !== 1) return;
     const point = event.touches[0], dx = touch.x - point.clientX, dy = touch.y - point.clientY;
@@ -489,7 +495,12 @@ const experienceDeck = (() => {
     if (event.cancelable) event.preventDefault();
     scroll(delta, false);
   }
-  function endTouch() { const exit = !!touch && touch.atStart && touch.total < -70 && viewport.scrollLeft <= 1; touch = null; return exit; }
+  function endTouch() {
+    const direction = touch?.atStart && touch.total < -70 && atStart() ? -1 :
+      touch?.atEnd && touch.total > 70 && atEnd() ? 1 : 0;
+    touch = null;
+    return direction;
+  }
   function restore(state) { open(Boolean(state?.open)); viewport.scrollLeft = Math.max(0, Number(state?.scrollLeft) || 0); updateYear(); }
   updateYear();
   return {isOpen:()=>opened, open, scroll, startTouch, moveTouch, endTouch, restore, snapshot:()=>({open:opened,scrollLeft:viewport.scrollLeft})};
