@@ -21,6 +21,12 @@ jobs:
       - run: mkdir public && cp -R index.html sitemap.xml hero.css hero.js beyond.css beyond.js process.css process.js industries.css industries.js industry-data.js experience.js experience.css outcomes.js outcomes.css about.js about.css pricing.js pricing.css faq.js faq.css footer.js footer.css final-cta.css resume.pdf art cases contact projects blog public/
       - name: Install experience assets
         run: python3 .github/scripts/install-experience-assets.py
+      - name: Audit static artifact
+        continue-on-error: true
+        run: python3 .github/scripts/audit-static.py public
+      - name: Check JavaScript syntax
+        continue-on-error: true
+        run: find public -name '*.js' -type f -print0 | xargs -0 -r -n 1 node --check
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
