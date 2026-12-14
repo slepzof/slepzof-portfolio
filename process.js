@@ -36,7 +36,7 @@ const workProcess = (() => {
           <ul>${tags.map(tag => `<li><img src="./art/process/${tag}.svg" alt="">${skills[tag]}</li>`).join('')}</ul>
         </div>
       </div>
-      <img class="workflow-art" src="./art/process/${index + 1}.webp" width="912" height="912" alt="">
+      <img class="workflow-art" src="./art/process/${index + 1}.webp" width="912" height="912" alt="" loading="lazy" decoding="async">
     </li>`).join('');
   const rows = [...list.children];
   let position = 0;
