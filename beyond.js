@@ -30,7 +30,7 @@ const skillsDeck = (() => {
     const card = document.createElement('article');
     card.className = 'beyond-card';
     card.style.setProperty('--angle', index * angle + 'deg');
-    card.innerHTML = '<img src="./art/beyond/card-' + (cycle(index) + 1) + '.webp" width="824" height="1076" alt="" decoding="async">' +
+    card.innerHTML = '<img src="./art/beyond/card-' + (cycle(index) + 1) + '.webp" width="824" height="1076" alt="" loading="lazy" decoding="async">' +
       '<span class="beyond-number">' + number(cycle(index) + 1) + '/' + number(skills.length) + '</span>' +
       '<div class="beyond-copy"><h3>' + title + '</h3><p>' + description + '</p><ul>' +
       points.map(point => '<li><img src="./art/beyond/plus.svg" alt="">' + point + '</li>').join('') + '</ul></div>';
